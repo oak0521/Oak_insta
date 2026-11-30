@@ -15,6 +15,7 @@ node studio/render.js studio/content/sample_weekend.json studio/out/이번주말
 | `shot` | 사진 + 말풍선 | `image` `label` `text` |
 | `check` | 워킹맘 체크카드 | `place` `region` `address` `rows[[키,값]]` `oneLine` |
 | `item` | 주말 갈 곳 리스트 1개 | `no` `image` `tags[]` `name` `info[[키,값]]` `tip` |
+| `review` | 마케터 솔직 체크 (광고 문구 vs 실제 + 아쉬운 점) | `product` `sponsored` `pairs[[광고,실제]]` `con` |
 | `cta` | 댓글 키워드 유도 | `keyword` `small` `desc` |
 
 - 텍스트 안 `**강조**` → 형광펜, `\n` → 줄바꿈
