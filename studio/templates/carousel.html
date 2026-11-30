@@ -33,6 +33,16 @@ body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-s
 .photo.empty { background: linear-gradient(135deg, #FFD9C7, #FFE9A8 55%, #CFF3EE); }
 .photo.empty::after { content: '사진 자리'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; font-weight: 700; color: rgba(31,42,68,.25); }
 
+/* 0) 히어로 표지: 풀블리드 사진 + 상단 흰 글씨 (벤치마크 릴스 커버와 동일 문법) */
+.hero .photo { inset: 0; }
+.hero .shade { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0) 45%, rgba(0,0,0,0) 70%, rgba(0,0,0,.45)); }
+.hero .top { position: absolute; top: 96px; left: 0; right: 0; text-align: center; padding: 0 56px; }
+.hero .chips { display: flex; gap: 12px; justify-content: center; }
+.hero h1 { color: #fff; font-weight: 900; font-size: 92px; line-height: 1.2; margin-top: 30px; word-break: keep-all; text-shadow: 0 4px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.8); }
+.hero h1 .hl { background: none; color: var(--sun); }
+.hero p { color: #fff; font-weight: 800; font-size: 38px; margin-top: 22px; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.hero .brand, .hero .page { color: #fff; opacity: 1; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+
 /* 1) 커버 */
 .cover .photo { bottom: 470px; }
 .cover .panel { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: var(--cream); border-radius: 56px 56px 0 0; padding: 64px 64px 0; }
@@ -126,6 +136,7 @@ const photo = src => src ? `<div class="photo" style="background-image:url('${es
 const chips = arr => (arr || []).map((c, i) => `<span class="chip ${i === 0 ? 'main' : (c.includes('무료') ? 'mint' : '')}">${esc(c)}</span>`).join('');
 
 const T = {
+  hero: s => `${photo(s.image)}<div class="shade"></div><div class="top"><div class="chips">${chips(s.chips)}</div><h1>${rich(s.title)}</h1>${s.sub ? `<p>${rich(s.sub)}</p>` : ''}</div>`,
   cover: s => `${photo(s.image)}<div class="panel"><div class="chips">${chips(s.chips)}</div><h1>${rich(s.title)}</h1>${s.sub ? `<p>${rich(s.sub)}</p>` : ''}</div>`,
   shot: s => `${photo(s.image)}<div class="bubble">${s.label ? `<small>${esc(s.label)}</small>` : ''}${rich(s.text)}</div>`,
   check: s => `<div class="head"><span class="chip main">워킹맘 체크</span><span class="chip">${esc(s.region || '')}</span></div>

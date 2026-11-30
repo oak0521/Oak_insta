@@ -1,75 +1,108 @@
 #!/usr/bin/env python3
-"""릴스 자동 컷편집: reel JSON → 1080x1920 mp4 (무음, 음악은 인스타 앱에서 추가)
+"""릴스 자동 컷편집 v2 — 벤치마크 템플릿 '1초 컷 + 문장 이어쓰기'
 
-사용법: python3 studio/reel.py studio/content/<reel>.json [out.mp4]
+벤치마크 (2026-11 분석):
+- @itshani.gogo 루덴시아 릴스 27만 조회(본인 중앙값 54배): 1초 하드컷, 문장을 컷마다 2~4어절로 나눠 이어 씀,
+  흰색 굵은 고딕 + 검정 외곽선, 화면 상단 중앙, 가격·거리·유일성 3연타 훅
+- @hamtorigo 크리스마스 빌리지 77만 조회: 1.0초 컷 고정 + 히어로 컷만 2초, 따뜻한 골드 하이콘트라스트 색감
 
-JSON 형식
+사용법: python3 studio/reel.py <reel.json> [out.mp4]
+
+reel.json
 {
+  "grade": "warm_night",                 # 색보정 프리셋 (warm_night | natural)
   "clips": [
-    {"src": "사진.jpg", "dur": 1.5, "lines": ["첫 줄", "*둘째 줄은 탠저린"]},
-    {"src": "영상.mov", "dur": 2.5, "start": 0, "lines": ["..."]},
-    {"card": "카드.png", "dur": 2.5, "lines": ["저장해두고 가세요"]}
+    {"src": "a.MOV", "start": 1.0, "dur": 1.0, "text": ["아기는 입장료 0원인"],
+     "crop": [x, y, w, h],                # 원본 대비 비율(0~1). 아빠 얼굴 등 잘라낼 때
+     "stab": true},                      # 손떨림 보정 (vidstab 2-pass)
+    {"src": "b.jpg", "dur": 1.0, "text": ["*핀란드 산타 공식 마을"]},
+    {"card": "card.png", "dur": 2.0, "text": ["..."]}
   ]
 }
+- text 앞에 * 를 붙이면 선샤인 옐로(강조), 아니면 흰색
 - 경로는 JSON 파일 기준 상대경로
-- lines 앞에 * 를 붙이면 탠저린 색, 아니면 네이비
 """
 import json, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT = os.path.join(HERE, 'fonts', 'Pretendard-ExtraBold.otf')
+FONT = os.path.join(HERE, 'fonts', 'Pretendard-Black.otf')
 W, H, FPS = 1080, 1920, 30
-INK, MAIN, CREAM = '0x1F2A44', '0xFF6B3D', '0xFFF8EE'
+CREAM = '0xFFF8EE'
+
+GRADES = {
+    # 야간 조명 씬: 블랙 포인트 내리고 하이라이트 골드, 채도 약간 업 (벤치마크 '따뜻한 골드 하이콘트라스트')
+    'warm_night': "eq=contrast=1.10:saturation=1.18:gamma=0.97,colorbalance=rs=0.03:bs=-0.03:rm=0.03:bm=-0.02:rh=0.02:bh=-0.03,"
+                  "curves=all='0/0 0.12/0.08 0.5/0.52 1/1'",
+    'natural': "eq=contrast=1.04:saturation=1.08",
+}
 
 
-def text_filters(lines, tmp, y0=250):
-    fs, gap = 76, 120
+def text_filters(lines, tmp, y0=330):
+    fs, gap = 88, 118
     out = []
     for i, raw in enumerate(lines or []):
-        color = MAIN if raw.startswith('*') else INK
-        t = raw.lstrip('*')
-        tf = os.path.join(tmp, f't{abs(hash((raw, i, y0)))}.txt')
-        open(tf, 'w', encoding='utf-8').write(t)
-        out.append(
-            f"drawtext=fontfile='{FONT}':textfile='{tf}':fontsize={fs}:fontcolor={color}"
-            f":box=1:boxcolor=white@0.94:boxborderw=26:x=(w-tw)/2:y={y0 + i * gap}")
+        color = '0xFFD23F' if raw.startswith('*') else 'white'
+        tf = os.path.join(tmp, f'txt_{os.getpid()}_{len(os.listdir(tmp))}.txt')
+        open(tf, 'w', encoding='utf-8').write(raw.lstrip('*'))
+        out.append(f"drawtext=fontfile='{FONT}':textfile='{tf}':fontsize={fs}:fontcolor={color}"
+                   f":borderw=5:bordercolor=black@0.55:shadowx=0:shadowy=6:shadowcolor=black@0.35"
+                   f":x=(w-tw)/2:y={y0 + i * gap}")
     return out
 
 
 def run(cmd):
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if r.returncode:
+        sys.exit(r.stderr[-2000:])
+
+
+def crop_expr(c):
+    if 'crop' not in c:
+        return []
+    x, y, w, h = c['crop']
+    return [f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}"]
 
 
 def main():
     spec_path = os.path.abspath(sys.argv[1])
     base = os.path.dirname(spec_path)
     spec = json.load(open(spec_path, encoding='utf-8'))
+    grade = GRADES[spec.get('grade', 'warm_night')]
     out = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.path.splitext(spec_path)[0] + '.mp4')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp = tempfile.mkdtemp()
     segs = []
     for i, c in enumerate(spec['clips']):
-        dur = float(c.get('dur', 1.5))
-        frames = int(dur * FPS)
+        dur = float(c.get('dur', 1.0))
+        frames = round(dur * FPS)
         seg = os.path.join(tmp, f'{i:02d}.mp4')
-        txt = text_filters(c.get('lines'), tmp)
-        if 'card' in c:  # 4:5 카드를 크림 배경 가운데에
-            src = os.path.join(base, c['card'])
-            vf = [f"scale={W}:-2", f"pad={W}:{H}:0:(oh-ih)/2+120:color={CREAM}"] + text_filters(c.get('lines'), tmp, y0=170)
-            inp = ['-loop', '1', '-t', str(dur), '-i', src]
+        txt = text_filters(c.get('text'), tmp)
+        cover = [f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W}:{H}"]
+        if 'card' in c:
+            inp = ['-loop', '1', '-t', str(dur), '-i', os.path.join(base, c['card'])]
+            vf = [f"scale={W}:-2", f"pad={W}:{H}:0:(oh-ih)/2+120:color={CREAM}"] + text_filters(c.get('text'), tmp, y0=170)
         elif os.path.splitext(c['src'])[1].lower() in ('.mov', '.mp4', '.m4v'):
             src = os.path.join(base, c['src'])
-            vf = [f"scale={W}:{H}:force_original_aspect_ratio=increase", f"crop={W}:{H}", f"fps={FPS}"] + txt
-            inp = ['-ss', str(c.get('start', 0)), '-t', str(dur), '-i', src]
-        else:  # 사진: 커버 크롭 + 천천히 줌인
-            src = os.path.join(base, c['src'])
-            vf = [f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase", f"crop={W*2}:{H*2}",
-                  f"zoompan=z='1+0.06*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"] + txt
-            inp = ['-loop', '1', '-t', str(dur), '-i', src]
+            pre = 0.5 if c.get('stab') else 0  # 손떨림 보정 앞뒤 여유
+            ss = max(0, float(c.get('start', 0)) - pre)
+            inp = ['-ss', str(ss), '-t', str(dur + 2 * pre), '-i', src]
+            base_vf = crop_expr(c) + [f"scale=-2:{int(H * 1.15) if c.get('stab') else H}:flags=lanczos"]
+            if c.get('stab'):
+                trf = os.path.join(tmp, f'{i}.trf')
+                run(['ffmpeg', '-y', *inp, '-vf', ','.join(base_vf + [f"vidstabdetect=shakiness=6:accuracy=12:result={trf}"]), '-f', 'null', '-'])
+                base_vf += [f"vidstabtransform=input={trf}:smoothing=18:zoom=4:optzoom=0", "unsharp=5:5:0.6"]
+            vf = base_vf + cover + [f"fps={FPS}", f"trim=start={pre}:duration={dur}", "setpts=PTS-STARTPTS", grade] + txt
+        else:  # 사진: 커버 크롭 + 느린 푸시인 (벤치마크 'slow push-in')
+            inp = ['-loop', '1', '-t', str(dur), '-i', os.path.join(base, c['src'])]
+            vf = crop_expr(c) + [f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase", f"crop={W*2}:{H*2}",
+                                 f"zoompan=z='1+0.05*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}",
+                                 grade] + txt
         run(['ffmpeg', '-y', *inp, '-f', 'lavfi', '-t', str(dur), '-i', 'anullsrc=r=44100:cl=stereo',
-             '-vf', ','.join(vf), '-map', '0:v', '-map', '1:a', '-t', str(dur), '-r', str(FPS),
-             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', seg])
+             '-filter_complex', f"[0:v]{','.join(vf)},setsar=1,format=yuv420p[v]", '-map', '[v]', '-map', '1:a',
+             '-frames:v', str(frames), '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+             '-c:a', 'aac', '-shortest', seg])
         segs.append(seg)
+        print(f'  컷 {i + 1}/{len(spec["clips"])} 완료', flush=True)
     lst = os.path.join(tmp, 'list.txt')
     open(lst, 'w').write(''.join(f"file '{s}'\n" for s in segs))
     run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', out])
