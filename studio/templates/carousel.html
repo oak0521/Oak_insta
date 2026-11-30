@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: P; font-weight: 500; src: url(../fonts/Pretendard-Medium.woff2) format('woff2'); }
+@font-face { font-family: P; font-weight: 700; src: url(../fonts/Pretendard-Bold.woff2) format('woff2'); }
+@font-face { font-family: P; font-weight: 800; src: url(../fonts/Pretendard-ExtraBold.woff2) format('woff2'); }
+@font-face { font-family: P; font-weight: 900; src: url(../fonts/Pretendard-Black.woff2) format('woff2'); }
+
+/* ── 브랜드 토큰: 여기만 바꾸면 전체 톤 변경 ── */
+:root {
+  --main:  #FF6B3D;  /* 탠저린: 훅·키워드·포인트 */
+  --sun:   #FFD23F;  /* 선샤인: 형광펜 하이라이트 */
+  --ink:   #1F2A44;  /* 네이비: 본문 */
+  --cream: #FFF8EE;  /* 배경 */
+  --mint:  #2EC4B6;  /* 보조: 무료·추천 배지 */
+  --line:  #F0E2CF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-spacing: -0.02em; }
+.slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--cream); margin-bottom: 20px; }
+
+/* 공통 요소 */
+.brand { position: absolute; left: 64px; bottom: 52px; font-weight: 800; font-size: 30px; color: var(--ink); display: flex; gap: 12px; align-items: center; }
+.brand .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--main); }
+.page { position: absolute; right: 64px; bottom: 52px; font-weight: 700; font-size: 28px; opacity: .45; }
+.hl { background: linear-gradient(transparent 58%, var(--sun) 58%, var(--sun) 92%, transparent 92%); }
+.chip { display: inline-block; padding: 12px 26px; border-radius: 999px; font-weight: 800; font-size: 30px; background: var(--ink); color: #fff; }
+.chip.main { background: var(--main); }
+.chip.mint { background: var(--mint); }
+.photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.photo.empty { background: linear-gradient(135deg, #FFD9C7, #FFE9A8 55%, #CFF3EE); }
+.photo.empty::after { content: '사진 자리'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; font-weight: 700; color: rgba(31,42,68,.25); }
+
+/* 1) 커버 */
+.cover .photo { bottom: 470px; }
+.cover .panel { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: var(--cream); border-radius: 56px 56px 0 0; padding: 64px 64px 0; }
+.cover .chips { position: absolute; top: -40px; left: 64px; display: flex; gap: 14px; }
+.cover h1 { font-weight: 900; font-size: 84px; line-height: 1.18; margin-top: 18px; word-break: keep-all; }
+.cover p { font-weight: 700; font-size: 36px; margin-top: 22px; color: var(--main); }
+
+/* 2) 사진 + 한마디 */
+.shot .photo { bottom: 0; }
+.shot .bubble { position: absolute; left: 56px; right: 56px; bottom: 140px; background: rgba(255,248,238,.96); border-radius: 40px; padding: 44px 48px; font-weight: 800; font-size: 50px; line-height: 1.32; word-break: keep-all; box-shadow: 0 16px 40px rgba(0,0,0,.12); }
+.shot .bubble small { display: block; font-size: 32px; font-weight: 700; color: var(--main); margin-bottom: 12px; }
+.shot .brand, .shot .page { color: #fff; opacity: 1; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
+
+/* 3) 워킹맘 체크카드 */
+.check { padding: 80px 64px; }
+.check .head { display: flex; justify-content: space-between; align-items: center; }
+.check h2 { font-weight: 900; font-size: 64px; margin-top: 26px; word-break: keep-all; }
+.check .addr { font-weight: 700; font-size: 32px; opacity: .6; margin-top: 10px; }
+.check table { width: 100%; margin-top: 44px; border-collapse: collapse; }
+.check td { padding: 22px 0; border-bottom: 3px dashed var(--line); font-size: 36px; vertical-align: top; }
+.check td.k { width: 250px; font-weight: 800; white-space: nowrap; }
+.check td.v { font-weight: 700; word-break: keep-all; line-height: 1.35; }
+.check .one { margin-top: 40px; background: var(--ink); color: #fff; border-radius: 32px; padding: 34px 40px; font-size: 38px; font-weight: 800; line-height: 1.38; word-break: keep-all; }
+.check .one b { color: var(--sun); display: block; font-size: 30px; margin-bottom: 10px; }
+
+/* 4) 리스트 아이템 (이번 주말 갈 곳) */
+.item .photo { bottom: 690px; }
+.item .num { position: absolute; top: 56px; left: 56px; width: 128px; height: 128px; border-radius: 50%; background: var(--main); color: #fff; font-weight: 900; font-size: 64px; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.item .body { position: absolute; left: 0; right: 0; bottom: 0; height: 730px; background: var(--cream); border-radius: 56px 56px 0 0; padding: 56px 64px 0; }
+.item .tags { display: flex; gap: 12px; flex-wrap: wrap; }
+.item .tags .chip { font-size: 26px; padding: 10px 22px; }
+.item h3 { font-weight: 900; font-size: 64px; line-height: 1.2; margin-top: 26px; word-break: keep-all; }
+.item ul { list-style: none; margin-top: 26px; }
+.item li { font-size: 34px; font-weight: 700; padding: 8px 0; word-break: keep-all; }
+.item li span { display: inline-block; width: 120px; font-weight: 800; color: var(--main); }
+.item .tip { margin-top: 22px; font-size: 34px; font-weight: 800; line-height: 1.38; word-break: keep-all; }
+
+/* 5) CTA */
+.cta { background: var(--main); color: #fff; padding: 120px 72px; }
+.cta .small { font-weight: 800; font-size: 40px; opacity: .9; }
+.cta h2 { font-weight: 900; font-size: 92px; line-height: 1.2; margin-top: 30px; word-break: keep-all; }
+.cta .kw { display: inline-block; background: #fff; color: var(--main); border-radius: 28px; padding: 6px 30px; margin: 0 6px; }
+.cta .desc { font-weight: 700; font-size: 40px; line-height: 1.45; margin-top: 50px; word-break: keep-all; }
+.cta .row { display: flex; gap: 18px; margin-top: 70px; }
+.cta .row div { flex: 1; background: rgba(255,255,255,.16); border-radius: 32px; padding: 36px 20px; font-weight: 800; font-size: 34px; text-align: center; line-height: 1.4; }
+.cta .row div b { display: block; font-size: 64px; margin-bottom: 10px; }
+.cta .hl { background: none; color: var(--sun); }
+.cta .brand { color: #fff; } .cta .brand .dot { background: var(--sun); } .cta .page { color: #fff; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// **강조** → 형광펜, 줄바꿈 \n → <br>
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>').replace(/\n/g, '<br>');
+const photo = src => src ? `<div class="photo" style="background-image:url('${esc(src)}')"></div>` : `<div class="photo empty"></div>`;
+const chips = arr => (arr || []).map((c, i) => `<span class="chip ${i === 0 ? 'main' : (c.includes('무료') ? 'mint' : '')}">${esc(c)}</span>`).join('');
+
+const T = {
+  cover: s => `${photo(s.image)}<div class="panel"><div class="chips">${chips(s.chips)}</div><h1>${rich(s.title)}</h1>${s.sub ? `<p>${rich(s.sub)}</p>` : ''}</div>`,
+  shot: s => `${photo(s.image)}<div class="bubble">${s.label ? `<small>${esc(s.label)}</small>` : ''}${rich(s.text)}</div>`,
+  check: s => `<div class="head"><span class="chip main">워킹맘 체크</span><span class="chip">${esc(s.region || '')}</span></div>
+    <h2>${esc(s.place)}</h2><div class="addr">${esc(s.address || '')}</div>
+    <table>${(s.rows || []).map(([k, v]) => `<tr><td class="k">${esc(k)}</td><td class="v">${rich(v)}</td></tr>`).join('')}</table>
+    ${s.oneLine ? `<div class="one"><b>⭐ 시우맘 한줄</b>${rich(s.oneLine)}</div>` : ''}`,
+  item: s => `${photo(s.image)}<div class="num">${esc(s.no)}</div><div class="body"><div class="tags">${chips(s.tags)}</div>
+    <h3>${rich(s.name)}</h3><ul>${(s.info || []).map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')}</ul>
+    ${s.tip ? `<div class="tip">👉 ${rich(s.tip)}</div>` : ''}</div>`,
+  cta: s => `<div class="small">${esc(s.small || '저장해두고 주말에 꺼내보세요')}</div>
+    <h2>댓글에<span class="kw">${esc(s.keyword)}</span><br>남겨주세요</h2>
+    <div class="desc">${rich(s.desc || '')}</div>
+    <div class="row"><div><b>🔖</b>저장</div><div><b>💬</b>댓글 [${esc(s.keyword)}]</div><div><b>👋</b>팔로우</div></div>`,
+};
+
+window.renderDeck = (deck) => {
+  const n = deck.slides.length;
+  document.getElementById('root').innerHTML = deck.slides.map((s, i) =>
+    `<section class="slide ${s.type}">${T[s.type](s)}
+      <div class="brand"><span class="dot"></span>${esc(deck.brand || '시우랑 어디가')}</div>
+      ${n > 1 ? `<div class="page">${i + 1}/${n}</div>` : ''}</section>`).join('');
+  return document.fonts.ready.then(() => n);
+};
+</script>
+</body>
+</html>
