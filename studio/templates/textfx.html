@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+/* 릴스 자막 스타일 시스템 — 벤치마크(2026-11 키즈·나들이 아웃라이어 릴스 10개 커버 분석) 기반
+   base   : 흰 고딕 + 검정 외곽선 (@itshani.gogo, @_gonoz)        → 정보 문장
+   accent : 노랑 고딕 + 검정 외곽선 (@soimom_trip 3단 구성)        → 핵심 단어 줄
+   pill   : 둥근 라벨 배지 (@soimom_trip '아이랑 견학')            → 카테고리·장소 라벨
+   num    : 블랙한산스 대형 숫자 + 펀치 줌                          → 가격·시간 (0원, 22,900원)
+   hand   : 붓글씨 손글씨, 왼→오 써지는 효과 (@sunyeoya, @seo.on_log) → 감성 한마디
+   yeneung: 예능 자막 (주아체, 컬러 + 두꺼운 흰 테두리 + 통통 튐) (@iroomy14) → 아이 리액션
+   bar    : 반투명 검정 바 + 흰 글씨 (@sowondoongi)                  → 꿀팁·부가 정보
+*/
+@font-face { font-family: P; font-weight: 900; src: url(../fonts/Pretendard-Black.woff2); }
+@font-face { font-family: P; font-weight: 800; src: url(../fonts/Pretendard-ExtraBold.woff2); }
+@font-face { font-family: BH; src: url(../fonts/BlackHanSans-Regular.ttf); }
+@font-face { font-family: JUA; src: url(../fonts/Jua-Regular.ttf); }
+@font-face { font-family: BRUSH; src: url(../fonts/NanumBrushScript-Regular.ttf); }
+:root { --main: #FF6B3D; --sun: #FFD23F; --ink: #1F2A44; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+#stage { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 60px; text-align: center; }
+.top { top: 300px; } .mid { top: 760px; } .low { top: 1260px; }
+.l { word-break: keep-all; line-height: 1.18; }
+
+.base   { font: 900 86px P; color: #fff; -webkit-text-stroke: 10px rgba(0,0,0,.6); paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.accent { font: 900 90px P; color: var(--sun); -webkit-text-stroke: 10px rgba(0,0,0,.65); paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.pill   { font: 800 46px P; color: #fff; background: var(--main); padding: 14px 34px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.num    { font: 190px BH; color: var(--sun); -webkit-text-stroke: 14px rgba(0,0,0,.7); paint-order: stroke fill; letter-spacing: -2px; text-shadow: 0 10px 30px rgba(0,0,0,.4); line-height: 1.05; }
+.hand   { font: 128px BRUSH; color: #fff; -webkit-text-stroke: 8px rgba(0,0,0,.5); paint-order: stroke fill; text-shadow: 0 4px 22px rgba(0,0,0,.7); transform: rotate(-3deg); line-height: 1.0; max-width: 960px; }
+.yeneung{ font: 104px JUA; color: var(--main); -webkit-text-stroke: 16px #fff; paint-order: stroke fill; filter: drop-shadow(0 8px 0 rgba(0,0,0,.25)); }
+.bar    { font: 800 54px P; color: #fff; background: rgba(0,0,0,.58); padding: 18px 34px; border-radius: 22px; }
+.bar b  { color: var(--sun); }
+
+/* 등장 애니메이션 (Web Animations로 프레임 단위 제어) */
+@keyframes pop    { 0% { opacity: 0; transform: scale(.82) } 60% { opacity: 1; transform: scale(1.04) } 100% { opacity: 1; transform: scale(1) } }
+@keyframes punch  { 0% { opacity: 0; transform: scale(1.6) } 55% { opacity: 1; transform: scale(.94) } 100% { opacity: 1; transform: scale(1) } }
+@keyframes drop   { 0% { opacity: 0; transform: translateY(-30px) } 100% { opacity: 1; transform: none } }
+@keyframes rise   { 0% { opacity: 0; transform: translateY(40px) } 100% { opacity: 1; transform: none } }
+@keyframes write  { 0% { clip-path: inset(0 100% 0 0) } 100% { clip-path: inset(0 -5% 0 0) } }
+@keyframes bounce { 0% { opacity: 0; transform: scale(.3) rotate(-8deg) } 50% { opacity: 1; transform: scale(1.15) rotate(3deg) } 75% { transform: scale(.95) rotate(-2deg) } 100% { opacity: 1; transform: scale(1) rotate(-2deg) } }
+
+.base, .accent { animation: pop .28s ease-out both; }
+.pill   { animation: drop .25s ease-out both; }
+.num    { animation: punch .35s cubic-bezier(.2,.8,.2,1) both; }
+.hand   { animation: write .55s ease-out both; }
+.yeneung{ animation: bounce .45s ease-out both; }
+.bar    { animation: rise .3s ease-out both; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+// lines: [{t, s}] , pos: top|mid|low. 문자열이면 base, '*'로 시작하면 accent
+window.setText = (lines, pos) => {
+  const st = document.getElementById('stage');
+  st.className = pos || 'top';
+  st.innerHTML = lines.map((x, i) => {
+    if (typeof x === 'string') x = x.startsWith('*') ? { t: x.slice(1), s: 'accent' } : { t: x, s: 'base' };
+    const t = esc(x.t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    return `<div class="l ${x.s}" style="animation-delay:${(x.d ?? i * 0.12)}s">${t}</div>`;
+  }).join('');
+  return document.fonts.ready.then(() => {
+    const anims = document.getAnimations(); anims.forEach(a => a.pause());
+    return Math.max(0, ...anims.map(a => (a.effect.getTiming().delay + a.effect.getTiming().duration)));
+  });
+};
+window.seek = ms => document.getAnimations().forEach(a => { a.currentTime = ms; });
+</script>
+</body>
+</html>

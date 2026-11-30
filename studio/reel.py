@@ -74,16 +74,21 @@ def main():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp = tempfile.mkdtemp()
     segs = []
+    # 자막: textfx(HTML/CSS 애니메이션) → 투명 PNG 시퀀스로 일괄 렌더
+    jobs = [{'out': os.path.join(tmp, f'tx{i:02d}'), 'lines': c['text'], 'pos': c.get('pos', 'top')}
+            for i, c in enumerate(spec['clips']) if c.get('text')]
+    jf = os.path.join(tmp, 'jobs.json'); json.dump(jobs, open(jf, 'w'), ensure_ascii=False)
+    subprocess.run(['node', os.path.join(HERE, 'textfx.js'), jf], check=True)
     for i, c in enumerate(spec['clips']):
         dur = float(c.get('dur', 1.0))
         frames = round(dur * FPS)
         seg = os.path.join(tmp, f'{i:02d}.mp4')
-        txt = text_filters(c.get('text'), tmp)
+        txt = []  # 자막은 textfx 오버레이로 처리
         cover = [f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W}:{H}"]
         if 'card' in c:
             inp = ['-loop', '1', '-t', str(dur), '-i', os.path.join(base, c['card'])]
             vf = [f"scale={W}:-2", f"pad={W}:{H}:0:(oh-ih)/2+120:color={CREAM}"] 
-            txt = text_filters(c.get('text'), tmp, y0=170)
+            txt = []
         elif os.path.splitext(c['src'])[1].lower() in ('.mov', '.mp4', '.m4v'):
             src = os.path.join(base, c['src'])
             pre = 0.5 if c.get('stab') else 0  # 손떨림 보정 앞뒤 여유
@@ -104,8 +109,13 @@ def main():
         if c.get('snow'):  # 실제 스노우타임 인공눈 오버레이 (screen 블렌드)
             snow_in = ['-stream_loop', '-1', '-ss', str(i * 0.7 % 6), '-i', SNOW]
             fc += f",format=gbrp[b];[2:v]scale={W}:{H},format=gbrp[s];[b][s]blend=all_mode=screen:all_opacity={c.get('snow_amt', 0.9)}"
-        fc += (',' + ','.join(txt) if txt else '') + ",format=yuv420p[v]"
-        run(['ffmpeg', '-y', *inp, '-f', 'lavfi', '-t', str(dur), '-i', 'anullsrc=r=44100:cl=stereo', *snow_in,
+        tx_in = []
+        if c.get('text'):
+            tx_in = ['-framerate', str(FPS), '-i', os.path.join(tmp, f'tx{i:02d}', '%04d.png')]
+            ti = 3 if snow_in else 2
+            fc += f",format=yuv420p[m];[{ti}:v]format=rgba[t];[m][t]overlay=0:0:eof_action=repeat"
+        fc += ",format=yuv420p[v]"
+        run(['ffmpeg', '-y', *inp, '-f', 'lavfi', '-t', str(dur), '-i', 'anullsrc=r=44100:cl=stereo', *snow_in, *tx_in,
              '-filter_complex', fc, '-map', '[v]', '-map', '1:a',
              '-frames:v', str(frames), '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
              '-c:a', 'aac', '-shortest', seg])
