@@ -156,10 +156,14 @@ const T = {
     <ol>${(s.items || []).map(([t, d], i) => `<li><span class="n">${i + 1}</span><div><b>${rich(t)}</b>${d ? `<p>${rich(d)}</p>` : ''}</div></li>`).join('')}</ol>`,
   checklist: s => `<span class="chip main">${esc(s.chip || '저장 필수')}</span><h2>${rich(s.title)}</h2>
     <div class="groups">${(s.groups || []).map(g => `<div class="g ${g.wide ? 'wide' : ''}"><h4>${esc(g.name)}</h4>${g.items.map(x => `<div>${rich(x)}</div>`).join('')}</div>`).join('')}</div>`,
-  cta: s => `<div class="small">${esc(s.small || '저장해두고 주말에 꺼내보세요')}</div>
+  cta: s => s.keyword ? `<div class="small">${esc(s.small || '저장해두고 주말에 꺼내보세요')}</div>
     <h2>댓글에<span class="kw">${esc(s.keyword)}</span><br>남겨주세요</h2>
     <div class="desc">${rich(s.desc || '')}</div>
-    <div class="row"><div><b>🔖</b>저장</div><div><b>💬</b>댓글 [${esc(s.keyword)}]</div><div><b>👋</b>팔로우</div></div>`,
+    <div class="row"><div><b>🔖</b>저장</div><div><b>💬</b>댓글 [${esc(s.keyword)}]</div><div><b>👋</b>팔로우</div></div>`
+    : `<div class="small">${esc(s.small || '')}</div>
+    <h2>${rich(s.title || '저장해두고\n주말에 꺼내보세요')}</h2>
+    <div class="desc">${rich(s.desc || '')}</div>
+    <div class="row"><div><b>🔖</b>저장</div><div><b>📤</b>같이 갈 사람<br>공유</div><div><b>👋</b>팔로우</div></div>`,
 };
 
 window.renderDeck = (deck) => {
