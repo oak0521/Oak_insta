@@ -84,6 +84,25 @@ body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-s
 .item li span { display: inline-block; width: 120px; font-weight: 800; color: var(--main); }
 .item .tip { margin-top: 22px; font-size: 34px; font-weight: 800; line-height: 1.38; word-break: keep-all; }
 
+/* 7) 꿀팁 N가지 */
+.tips { padding: 80px 64px; }
+.tips h2 { font-weight: 900; font-size: 64px; line-height: 1.2; margin-top: 26px; word-break: keep-all; }
+.tips ol { list-style: none; margin-top: 44px; display: flex; flex-direction: column; gap: 26px; }
+.tips li { display: grid; grid-template-columns: 92px 1fr; gap: 24px; background: #fff; border-radius: 32px; padding: 32px 36px; box-shadow: 0 6px 0 var(--line); }
+.tips li .n { width: 92px; height: 92px; border-radius: 50%; background: var(--main); color: #fff; font-weight: 900; font-size: 48px; display: grid; place-items: center; }
+.tips li b { display: block; font-weight: 900; font-size: 42px; line-height: 1.25; word-break: keep-all; }
+.tips li p { font-weight: 700; font-size: 31px; line-height: 1.42; margin-top: 10px; opacity: .8; word-break: keep-all; }
+
+/* 8) 체크리스트 */
+.checklist { padding: 72px 64px; }
+.checklist h2 { font-weight: 900; font-size: 60px; line-height: 1.2; margin-top: 22px; word-break: keep-all; }
+.checklist .groups { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.checklist .g { background: #fff; border-radius: 30px; padding: 28px 30px; }
+.checklist .g.wide { grid-column: 1 / -1; }
+.checklist .g h4 { font-weight: 900; font-size: 34px; color: var(--main); margin-bottom: 12px; }
+.checklist .g div { font-weight: 700; font-size: 30px; line-height: 1.6; word-break: keep-all; }
+.checklist .g div::before { content: '☐ '; color: var(--ink); opacity: .5; }
+
 /* 5) CTA */
 .cta { background: var(--main); color: #fff; padding: 120px 72px; }
 .cta .small { font-weight: 800; font-size: 40px; opacity: .9; }
@@ -120,6 +139,10 @@ const T = {
     <h2>${rich(s.product)}</h2>
     <div class="vs">${(s.pairs || []).map(([ad, real]) => `<div class="pair"><div class="ad"><small>광고 문구</small>${rich(ad)}</div><div class="real"><small>실제 써보니</small>${rich(real)}</div></div>`).join('')}</div>
     ${s.con ? `<div class="con"><b>👀 아쉬운 점 (필수)</b>${rich(s.con)}</div>` : ''}`,
+  tips: s => `<span class="chip main">${esc(s.chip || '가기 전 체크')}</span><h2>${rich(s.title)}</h2>
+    <ol>${(s.items || []).map(([t, d], i) => `<li><span class="n">${i + 1}</span><div><b>${rich(t)}</b>${d ? `<p>${rich(d)}</p>` : ''}</div></li>`).join('')}</ol>`,
+  checklist: s => `<span class="chip main">${esc(s.chip || '저장 필수')}</span><h2>${rich(s.title)}</h2>
+    <div class="groups">${(s.groups || []).map(g => `<div class="g ${g.wide ? 'wide' : ''}"><h4>${esc(g.name)}</h4>${g.items.map(x => `<div>${rich(x)}</div>`).join('')}</div>`).join('')}</div>`,
   cta: s => `<div class="small">${esc(s.small || '저장해두고 주말에 꺼내보세요')}</div>
     <h2>댓글에<span class="kw">${esc(s.keyword)}</span><br>남겨주세요</h2>
     <div class="desc">${rich(s.desc || '')}</div>
