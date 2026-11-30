@@ -14,7 +14,8 @@ reel.json
   "clips": [
     {"src": "a.MOV", "start": 1.0, "dur": 1.0, "text": ["아기는 입장료 0원인"],
      "crop": [x, y, w, h],                # 원본 대비 비율(0~1). 아빠 얼굴 등 잘라낼 때
-     "stab": true},                      # 손떨림 보정 (vidstab 2-pass)
+     "stab": true,                       # 손떨림 보정 (vidstab 2-pass)
+     "snow": true},                      # 인공눈 오버레이 (실제 인공눈 뿌리는 장소에서만)
     {"src": "b.jpg", "dur": 1.0, "text": ["*핀란드 산타 공식 마을"]},
     {"card": "card.png", "dur": 2.0, "text": ["..."]}
   ]
@@ -28,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, 'fonts', 'Pretendard-Black.otf')
 W, H, FPS = 1080, 1920, 30
 CREAM = '0xFFF8EE'
+SNOW = os.path.join(HERE, 'fx', 'snow.mp4')  # fx_snow.py로 생성
 
 GRADES = {
     # 야간 조명 씬: 블랙 포인트 내리고 하이라이트 골드, 채도 약간 업 (벤치마크 '따뜻한 골드 하이콘트라스트')
@@ -80,7 +82,8 @@ def main():
         cover = [f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W}:{H}"]
         if 'card' in c:
             inp = ['-loop', '1', '-t', str(dur), '-i', os.path.join(base, c['card'])]
-            vf = [f"scale={W}:-2", f"pad={W}:{H}:0:(oh-ih)/2+120:color={CREAM}"] + text_filters(c.get('text'), tmp, y0=170)
+            vf = [f"scale={W}:-2", f"pad={W}:{H}:0:(oh-ih)/2+120:color={CREAM}"] 
+            txt = text_filters(c.get('text'), tmp, y0=170)
         elif os.path.splitext(c['src'])[1].lower() in ('.mov', '.mp4', '.m4v'):
             src = os.path.join(base, c['src'])
             pre = 0.5 if c.get('stab') else 0  # 손떨림 보정 앞뒤 여유
@@ -91,14 +94,19 @@ def main():
                 trf = os.path.join(tmp, f'{i}.trf')
                 run(['ffmpeg', '-y', *inp, '-vf', ','.join(base_vf + [f"vidstabdetect=shakiness=6:accuracy=12:result={trf}"]), '-f', 'null', '-'])
                 base_vf += [f"vidstabtransform=input={trf}:smoothing=18:zoom=4:optzoom=0", "unsharp=5:5:0.6"]
-            vf = base_vf + cover + [f"fps={FPS}", f"trim=start={pre}:duration={dur}", "setpts=PTS-STARTPTS", grade] + txt
+            vf = base_vf + cover + [f"fps={FPS}", f"trim=start={pre}:duration={dur}", "setpts=PTS-STARTPTS", grade]
         else:  # 사진: 커버 크롭 + 느린 푸시인 (벤치마크 'slow push-in')
             inp = ['-loop', '1', '-t', str(dur), '-i', os.path.join(base, c['src'])]
             vf = crop_expr(c) + [f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase", f"crop={W*2}:{H*2}",
                                  f"zoompan=z='1+0.05*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}",
-                                 grade] + txt
-        run(['ffmpeg', '-y', *inp, '-f', 'lavfi', '-t', str(dur), '-i', 'anullsrc=r=44100:cl=stereo',
-             '-filter_complex', f"[0:v]{','.join(vf)},setsar=1,format=yuv420p[v]", '-map', '[v]', '-map', '1:a',
+                                 grade]
+        snow_in, fc = [], f"[0:v]{','.join(vf)},setsar=1"
+        if c.get('snow'):  # 실제 스노우타임 인공눈 오버레이 (screen 블렌드)
+            snow_in = ['-stream_loop', '-1', '-ss', str(i * 0.7 % 6), '-i', SNOW]
+            fc += f",format=gbrp[b];[2:v]scale={W}:{H},format=gbrp[s];[b][s]blend=all_mode=screen:all_opacity={c.get('snow_amt', 0.9)}"
+        fc += (',' + ','.join(txt) if txt else '') + ",format=yuv420p[v]"
+        run(['ffmpeg', '-y', *inp, '-f', 'lavfi', '-t', str(dur), '-i', 'anullsrc=r=44100:cl=stereo', *snow_in,
+             '-filter_complex', fc, '-map', '[v]', '-map', '1:a',
              '-frames:v', str(frames), '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
              '-c:a', 'aac', '-shortest', seg])
         segs.append(seg)

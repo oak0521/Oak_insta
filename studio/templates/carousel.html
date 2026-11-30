@@ -56,6 +56,8 @@ body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-s
 .shot .bubble small { display: block; font-size: 32px; font-weight: 700; color: var(--main); margin-bottom: 12px; }
 .shot .brand, .shot .page { color: #fff; opacity: 1; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
 
+.shot.top .bubble { top: 110px; bottom: auto; }
+
 /* 3) 워킹맘 체크카드 */
 .check { padding: 80px 64px; }
 .check .head { display: flex; justify-content: space-between; align-items: center; }
@@ -163,7 +165,7 @@ const T = {
 window.renderDeck = (deck) => {
   const n = deck.slides.length;
   document.getElementById('root').innerHTML = deck.slides.map((s, i) =>
-    `<section class="slide ${s.type}">${T[s.type](s)}
+    `<section class="slide ${s.type} ${s.pos || ''}">${T[s.type](s)}
       <div class="brand"><span class="dot"></span>${esc(deck.brand || '시우랑 어디가')}</div>
       ${n > 1 ? `<div class="page">${i + 1}/${n}</div>` : ''}</section>`).join('');
   return document.fonts.ready.then(() => n);
