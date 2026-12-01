@@ -75,7 +75,7 @@ def main():
     tmp = tempfile.mkdtemp()
     segs = []
     # 자막: textfx(HTML/CSS 애니메이션) → 투명 PNG 시퀀스로 일괄 렌더
-    jobs = [{'out': os.path.join(tmp, f'tx{i:02d}'), 'lines': c['text'], 'pos': c.get('pos', 'top')}
+    jobs = [{'out': os.path.join(tmp, f'tx{i:02d}'), 'lines': c['text'], 'pos': c.get('pos', spec.get('pos', 'top')), 'still': c.get('still', False)}
             for i, c in enumerate(spec['clips']) if c.get('text')]
     jf = os.path.join(tmp, 'jobs.json'); json.dump(jobs, open(jf, 'w'), ensure_ascii=False)
     subprocess.run(['node', os.path.join(HERE, 'textfx.js'), jf], check=True)

@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
   await page.goto('file://' + path.join(__dirname, 'templates', 'textfx.html'));
   for (const j of jobs) {
     fs.mkdirSync(j.out, { recursive: true });
-    const endMs = await page.evaluate(([l, p]) => window.setText(l, p), [j.lines, j.pos]);
+    const endMs = await page.evaluate(([l, p, st]) => window.setText(l, p, st), [j.lines, j.pos, j.still]);
     const n = Math.max(1, Math.ceil(endMs / 1000 * 30) + 1);
     for (let f = 0; f < n; f++) {
       await page.evaluate(ms => window.seek(ms), Math.min(f / 30 * 1000, endMs));

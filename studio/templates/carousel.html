@@ -126,6 +126,41 @@ body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-s
 .cta .row div b { display: block; font-size: 64px; margin-bottom: 10px; }
 .cta .hl, .check .one .hl, .review .con .hl { background: none; color: var(--sun); }
 .cta .brand { color: #fff; } .cta .brand .dot { background: var(--sun); } .cta .page { color: #fff; }
+
+/* ── 매거진형 (ref: @yes.kidszone 캐러셀) ─────────────────────────
+   풀블리드 사진 + 하단 어두운 그라데이션 + 좌측 정렬 텍스트, 상단 중앙 핸들, 하단 우측 출처 */
+.mag .brand, .mag .page { display: none; }
+.mag .photo { inset: 0; }
+.mag .grad { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,0) 14%, rgba(0,0,0,0) 42%, rgba(0,0,0,.55) 66%, rgba(0,0,0,.86)); }
+.mag .handle { position: absolute; top: 46px; left: 0; right: 0; text-align: center; font: 700 30px P; color: rgba(255,255,255,.9); text-shadow: 0 2px 8px rgba(0,0,0,.4); letter-spacing: 0; }
+.mag .credit { position: absolute; right: 40px; bottom: 30px; font: 500 22px P; color: rgba(255,255,255,.6); }
+.mag .txt { position: absolute; left: 64px; right: 64px; bottom: 104px; color: #fff; }
+.mcover .eye { font: 700 38px P; opacity: .95; }
+.mcover h1 { font: 800 80px P; line-height: 1.26; margin-top: 14px; letter-spacing: -.03em; word-break: keep-all; }
+.mcover h1 .y { color: var(--sun); }
+.mcover .info { font: 600 40px P; margin-top: 18px; opacity: .95; }
+.mphoto h2 { font: 800 64px P; line-height: 1.25; letter-spacing: -.03em; word-break: keep-all; }
+.mphoto .box { display: inline-block; background: #fff; color: #111; font: 800 54px P; padding: 12px 26px; letter-spacing: -.03em; }
+.mphoto .meta { font: 600 31px P; margin-top: 16px; opacity: .88; }
+.mphoto .body { font: 500 36px P; line-height: 1.58; margin-top: 22px; opacity: .97; word-break: keep-all; }
+.mphoto .body .hl { background: none; color: var(--sun); font-weight: 700; }
+.mgrid { background: #fff; padding: 120px 64px 0; }
+.mgrid .handle { color: #b9b9b9; text-shadow: none; }
+.mgrid h2 { font: 800 64px P; line-height: 1.32; letter-spacing: -.03em; color: #111; word-break: keep-all; }
+.mgrid .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 48px; }
+.mgrid .card { background: #F5F4F1; border: 2px solid #ECEAE5; border-radius: 26px; padding: 30px 32px; }
+.mgrid .card .k { font: 600 27px P; color: #8a8a8a; }
+.mgrid .card .v { font: 800 40px P; color: #E2552A; margin-top: 10px; letter-spacing: -.02em; word-break: keep-all; }
+.mgrid .card .d { font: 500 27px P; color: #555; line-height: 1.5; margin-top: 8px; word-break: keep-all; }
+.mgrid .gcta { margin-top: 34px; border: 3px solid #222; padding: 26px 20px; text-align: center; font: 700 33px P; color: #111; line-height: 1.5; }
+.mgrid .gcta .hl { background: none; color: #E2552A; }
+.mfollow .photo { filter: blur(8px) brightness(.5); transform: scale(1.06); }
+.mfollow .center { position: absolute; left: 0; right: 0; top: 540px; text-align: center; color: #fff; }
+.mfollow .center p { font: 700 40px P; line-height: 1.55; }
+.mfollow .pcard { margin: 44px auto 0; width: 640px; background: #fff; border-radius: 80px; display: flex; align-items: center; gap: 22px; padding: 22px 26px; text-align: left; }
+.mfollow .logo { width: 104px; height: 104px; border-radius: 50%; background: var(--main); color: #fff; font: 900 34px P; display: grid; place-items: center; flex: none; }
+.mfollow .nm { font: 800 36px P; color: #111; } .mfollow .hd { font: 500 26px P; color: #777; margin-top: 4px; }
+.mfollow .btn { margin-left: auto; background: #0095F6; color: #fff; font: 700 30px P; padding: 18px 34px; border-radius: 18px; }
 </style>
 </head>
 <body>
@@ -156,6 +191,13 @@ const T = {
     <ol>${(s.items || []).map(([t, d], i) => `<li><span class="n">${i + 1}</span><div><b>${rich(t)}</b>${d ? `<p>${rich(d)}</p>` : ''}</div></li>`).join('')}</ol>`,
   checklist: s => `<span class="chip main">${esc(s.chip || '저장 필수')}</span><h2>${rich(s.title)}</h2>
     <div class="groups">${(s.groups || []).map(g => `<div class="g ${g.wide ? 'wide' : ''}"><h4>${esc(g.name)}</h4>${g.items.map(x => `<div>${rich(x)}</div>`).join('')}</div>`).join('')}</div>`,
+  mcover: s => `${photo(s.image)}<div class="grad"></div>
+    <div class="txt"><div class="eye">${rich(s.eyebrow || '')}</div><h1>${rich(s.title)}<br><span class="y">${rich(s.title2 || '')}</span></h1>${s.info ? `<div class="info">${rich(s.info)}</div>` : ''}</div>`,
+  mphoto: s => `${photo(s.image)}<div class="grad"></div>
+    <div class="txt">${s.box ? `<div class="box">${rich(s.box)}</div>` : `<h2>${rich(s.title)}</h2>`}${s.meta ? `<div class="meta">📍 ${esc(s.meta)}</div>` : ''}${s.body ? `<div class="body">${rich(s.body)}</div>` : ''}</div>`,
+  mgrid: s => `<h2>${rich(s.title)}</h2><div class="cards">${(s.cards || []).map(([k, v, d]) => `<div class="card"><div class="k">${esc(k)}</div><div class="v">${rich(v)}</div>${d ? `<div class="d">${rich(d)}</div>` : ''}</div>`).join('')}</div>${s.cta ? `<div class="gcta">${rich(s.cta)}</div>` : ''}`,
+  mfollow: s => `${photo(s.image)}<div class="center"><p>${rich(s.text)}</p>
+    <div class="pcard"><div class="logo">${esc(s.logo || '시우')}</div><div><div class="nm">${esc(s.name || '시우랑 어디가')}</div><div class="hd">${esc(s.handle || '')}</div></div><div class="btn">팔로우</div></div></div>`,
   cta: s => s.keyword ? `<div class="small">${esc(s.small || '저장해두고 주말에 꺼내보세요')}</div>
     <h2>댓글에<span class="kw">${esc(s.keyword)}</span><br>남겨주세요</h2>
     <div class="desc">${rich(s.desc || '')}</div>
@@ -169,7 +211,7 @@ const T = {
 window.renderDeck = (deck) => {
   const n = deck.slides.length;
   document.getElementById('root').innerHTML = deck.slides.map((s, i) =>
-    `<section class="slide ${s.type} ${s.pos || ''}">${T[s.type](s)}
+    `<section class="slide ${s.type} ${s.pos || ''} ${s.type.startsWith('m') ? 'mag' : ''}">${T[s.type](s)}${s.type.startsWith('m') ? `<div class="handle">${esc(deck.handle || '')}</div>${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}` : ''}
       <div class="brand"><span class="dot"></span>${esc(deck.brand || '시우랑 어디가')}</div>
       ${n > 1 ? `<div class="page">${i + 1}/${n}</div>` : ''}</section>`).join('');
   return document.fonts.ready.then(() => n);

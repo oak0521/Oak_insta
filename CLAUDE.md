@@ -40,6 +40,12 @@
 - 스타일 역할: `base` 정보 문장 / `accent` 핵심 단어 / `pill` 장소·카테고리 라벨 / `num` 가격·숫자 / `hand` 감성 한마디(붓글씨) / `yeneung` 아이 리액션 예능자막 / `bar` 꿀팁·부가정보
 - 새 콘텐츠마다 벤치마크 릴스의 자막 스타일을 확인하고, 새 스타일이 필요하면 textfx.html에 추가 (출처 계정 주석)
 
+## 기본 템플릿 (2026-12-01 레퍼런스 확정, `studio/benchmarks/2026-12-01_레퍼런스_템플릿.md`)
+
+- **캐러셀 = 매거진형**: `mcover` → `mphoto`(장소별) → 꿀팁 `mphoto` → `mgrid`(정보 요약) → `mfollow`. 덱에 `handle` 지정
+- **릴스 = 하루코스형**: `pos: upper`, 표지 `ttl`+`sub` → 장소마다 `place`(“장소명”)+`label`, 같은 장소 연속 컷은 `still: true`로 자막 고정 → 마지막 `ttl`로 저장 유도
+- 예시: `content/2026-11-28_ludensia.json`, `content/2026-11-28_ludensia_course_reel.json`
+
 ## 음악·박자
 
 - 음원 선정: Apify `apify/instagram-hashtag-scraper`(resultsType reels)로 주제 해시태그 최근 릴스의 `musicInfo` 집계 → 최근 30일 사용 빈도 + `is_trending_in_clips` + 조회수로 선택

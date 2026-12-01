@@ -16,12 +16,14 @@
 @font-face { font-family: P; font-weight: 800; src: url(../fonts/Pretendard-ExtraBold.woff2); }
 @font-face { font-family: BH; src: url(../fonts/BlackHanSans-Regular.ttf); }
 @font-face { font-family: JUA; src: url(../fonts/Jua-Regular.ttf); }
+@font-face { font-family: DONGLE; src: url(../fonts/Dongle-Bold.ttf); }
+@font-face { font-family: GAMJA; src: url(../fonts/GamjaFlower-Regular.ttf); }
 @font-face { font-family: BRUSH; src: url(../fonts/NanumBrushScript-Regular.ttf); }
 :root { --main: #FF6B3D; --sun: #FFD23F; --ink: #1F2A44; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
 #stage { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 60px; text-align: center; }
-.top { top: 300px; } .mid { top: 760px; } .low { top: 1260px; }
+.top { top: 300px; } .upper { top: 470px; } .mid { top: 760px; } .low { top: 1260px; }
 .l { word-break: keep-all; line-height: 1.18; }
 
 .base   { font: 900 86px P; color: #fff; -webkit-text-stroke: 10px rgba(0,0,0,.6); paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.35); }
@@ -32,6 +34,16 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 .yeneung{ font: 104px JUA; color: var(--main); -webkit-text-stroke: 16px #fff; paint-order: stroke fill; filter: drop-shadow(0 8px 0 rgba(0,0,0,.25)); }
 .bar    { font: 800 54px P; color: #fff; background: rgba(0,0,0,.58); padding: 18px 34px; border-radius: 22px; }
 .bar b  { color: var(--sun); }
+
+/* 하루코스형 (ref: @ludensiaofficial 하루코스 릴스 5.7만 조회)
+   ttl  : 표지 큰 제목 — 둥근 손글씨(동글 Bold), 크림색 + 은은한 글로우
+   sub  : 표지 부제 — 감자꽃 손글씨
+   place: 장소 헤더 “장소명” — 같은 장소 컷 동안 유지(still)
+   label: 장소 설명 — 연노랑 박스 + 검정 글씨 */
+.ttl   { font: 176px DONGLE; color: #FFF1C4; line-height: .78; text-shadow: 0 0 22px rgba(0,0,0,.55), 0 6px 14px rgba(0,0,0,.45); }
+.sub   { font: 66px GAMJA; color: #fff; margin-top: 18px; text-shadow: 0 0 6px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.8); }
+.place { font: 150px DONGLE; color: #FFF1C4; line-height: .8; text-shadow: 0 0 20px rgba(0,0,0,.6), 0 5px 12px rgba(0,0,0,.45); }
+.label { font: 700 50px P; color: #111; background: #FFF2A8; padding: 8px 22px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
 
 /* 등장 애니메이션 (Web Animations로 프레임 단위 제어) */
 @keyframes fade   { 0% { opacity: 0; transform: translateY(8px) } 100% { opacity: 1; transform: none } }
@@ -48,6 +60,8 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 .hand   { animation: write .55s ease-out both; }
 .yeneung{ animation: bounce .45s ease-out both; }
 .bar    { animation: rise .3s ease-out both; }
+.ttl, .sub, .place, .label { animation: fade .22s ease-out both; }
+.still .l { animation: none !important; }  /* 같은 장소 연속 컷: 자막 고정 */
 </style>
 </head>
 <body>
@@ -55,9 +69,9 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 <script>
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // lines: [{t, s}] , pos: top|mid|low. 문자열이면 base, '*'로 시작하면 accent
-window.setText = (lines, pos) => {
+window.setText = (lines, pos, still) => {
   const st = document.getElementById('stage');
-  st.className = pos || 'top';
+  st.className = (pos || 'top') + (still ? ' still' : '');
   st.innerHTML = lines.map((x, i) => {
     if (typeof x === 'string') x = x.startsWith('*') ? { t: x.slice(1), s: 'accent' } : { t: x, s: 'base' };
     const t = esc(x.t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -65,6 +79,7 @@ window.setText = (lines, pos) => {
   }).join('');
   return document.fonts.ready.then(() => {
     const anims = document.getAnimations(); anims.forEach(a => a.pause());
+    if (!anims.length) return 0;
     return Math.max(0, ...anims.map(a => (a.effect.getTiming().delay + a.effect.getTiming().duration)));
   });
 };
