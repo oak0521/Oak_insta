@@ -40,6 +40,12 @@
 - 스타일 역할: `base` 정보 문장 / `accent` 핵심 단어 / `pill` 장소·카테고리 라벨 / `num` 가격·숫자 / `hand` 감성 한마디(붓글씨) / `yeneung` 아이 리액션 예능자막 / `bar` 꿀팁·부가정보
 - 새 콘텐츠마다 벤치마크 릴스의 자막 스타일을 확인하고, 새 스타일이 필요하면 textfx.html에 추가 (출처 계정 주석)
 
+## 음악·박자
+
+- 음원 선정: Apify `apify/instagram-hashtag-scraper`(resultsType reels)로 주제 해시태그 최근 릴스의 `musicInfo` 집계 → 최근 30일 사용 빈도 + `is_trending_in_clips` + 조회수로 선택
+- `studio/beatsync.py`로 박자 분석 후 컷 길이를 박자 경계에 맞춤 (기본 3박=약 1초 컷, 히어로 컷 4~6박)
+- 업로드본은 무음. 음악은 인스타 앱에서 같은 곡·같은 시작점으로 추가 (저작권·라이브러리 음원 연동 때문). `_music_preview.mp4`는 확인용
+
 ## 이미지 생성
 
 - AI 이미지는 GPT 이미지 모델 사용 (vidIQ `vidiq_image_generate`에 `model: gpt_image_2_6`)

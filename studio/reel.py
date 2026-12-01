@@ -79,9 +79,10 @@ def main():
             for i, c in enumerate(spec['clips']) if c.get('text')]
     jf = os.path.join(tmp, 'jobs.json'); json.dump(jobs, open(jf, 'w'), ensure_ascii=False)
     subprocess.run(['node', os.path.join(HERE, 'textfx.js'), jf], check=True)
+    cum = 0.0  # 누적 시간 기준 프레임 계산 → 박자 싱크 시 오차 누적 방지
     for i, c in enumerate(spec['clips']):
         dur = float(c.get('dur', 1.0))
-        frames = round(dur * FPS)
+        frames = round((cum + dur) * FPS) - round(cum * FPS); cum += dur
         seg = os.path.join(tmp, f'{i:02d}.mp4')
         txt = []  # 자막은 textfx 오버레이로 처리
         cover = [f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W}:{H}"]
@@ -116,15 +117,22 @@ def main():
             fc += f",format=yuv420p[m];[{ti}:v]format=rgba[t];[m][t]overlay=0:0:eof_action=repeat"
         fc += ",format=yuv420p[v]"
         run(['ffmpeg', '-y', *inp, '-f', 'lavfi', '-t', str(dur), '-i', 'anullsrc=r=44100:cl=stereo', *snow_in, *tx_in,
-             '-filter_complex', fc, '-map', '[v]', '-map', '1:a',
+             '-filter_complex', fc, '-map', '[v]', '-an',
              '-frames:v', str(frames), '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-             '-c:a', 'aac', '-shortest', seg])
+             seg])
         segs.append(seg)
         print(f'  컷 {i + 1}/{len(spec["clips"])} 완료', flush=True)
     lst = os.path.join(tmp, 'list.txt')
     open(lst, 'w').write(''.join(f"file '{s}'\n" for s in segs))
-    run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', out])
+    run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
+         '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-shortest', '-movflags', '+faststart', out])
     print(f'✔ {out}')
+    m = spec.get('music')
+    if m and os.path.exists(m['track']):  # 박자 확인용 미리보기 (업로드는 무음본 + 인스타 앱에서 음악 추가)
+        prev = out.replace('.mp4', '_music_preview.mp4')
+        run(['ffmpeg', '-y', '-i', out, '-ss', str(m['start']), '-i', m['track'], '-map', '0:v', '-map', '1:a',
+             '-c:v', 'copy', '-c:a', 'aac', '-af', f"afade=t=out:st={m['total'] - 1.2}:d=1.2", '-shortest', prev])
+        print(f'✔ {prev}')
 
 
 if __name__ == '__main__':
