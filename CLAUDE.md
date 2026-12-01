@@ -44,7 +44,11 @@
 
 - **캐러셀 = 매거진형**: `mcover` → `mphoto`(장소별) → 꿀팁 `mphoto` → `mgrid`(정보 요약) → `mfollow`. 덱에 `handle` 지정
 - **릴스 = 하루코스형**: `pos: upper`, 표지 `ttl`+`sub` → 장소마다 `place`(“장소명”)+`label`, 같은 장소 연속 컷은 `still: true`로 자막 고정 → 마지막 `ttl`로 저장 유도
-- 예시: `content/2026-11-28_ludensia.json`, `content/2026-11-28_ludensia_course_reel.json`
+- **릴스 = 브이로그 한줄형**(감성·시즌 핫플): `pos: mid`, `vbox`(검정 박스) 또는 `vtxt`(박스 없음) 작은 한 줄, 한 문장을 컷마다 이어 말하듯. 부정 나열 훅("유럽 아님❌") 가능. 정보는 캡션에 몰아주기
+- **캐러셀 = 모음집형**(여러 장소 묶음, "빠방러버 아이가 갈 만한 곳"): `litem`(1장 1곳, 표지 `cover: true`) → `lend`
+- 템플릿 선택 기준표: `studio/benchmarks/2026-12-01_레퍼런스_템플릿.md` 하단
+- 예시: `content/2026-11-28_ludensia.json`, `content/2026-11-28_ludensia_course_reel.json`, `content/sample_vlog_reel.json`, `content/sample_list.json`
+- 아이 사진이 들어간 샘플 출력물은 커밋 금지 (`studio/samples/` 중 실사진 사용분은 .gitignore)
 
 ## 음악·박자
 

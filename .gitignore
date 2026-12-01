@@ -4,3 +4,5 @@ ready/
 *.MOV
 *.heic
 studio/fx/
+studio/samples/list/
+studio/samples/*.mp4

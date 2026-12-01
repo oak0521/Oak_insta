@@ -16,6 +16,7 @@
   --cream: #FFF8EE;  /* 배경 */
   --mint:  #2EC4B6;  /* 보조: 무료·추천 배지 */
   --line:  #F0E2CF;
+  --lime:  #DDF56B;  /* 모음집형 강조 */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-spacing: -0.02em; }
@@ -161,6 +162,29 @@ body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-s
 .mfollow .logo { width: 104px; height: 104px; border-radius: 50%; background: var(--main); color: #fff; font: 900 34px P; display: grid; place-items: center; flex: none; }
 .mfollow .nm { font: 800 36px P; color: #111; } .mfollow .hd { font: 500 26px P; color: #777; margin-top: 4px; }
 .mfollow .btn { margin-left: auto; background: #0095F6; color: #fff; font: 700 30px P; padding: 18px 34px; border-radius: 18px; }
+
+/* ── 모음집형 (ref: @hambo_kka 'OO러버 아이가 갈 만한 곳 모음집' 캐러셀) ─────
+   좌상단 핸들 + 가는 흰 선, 카테고리 필, 키워드만 색 강조한 큰 제목, 이모지 정보 줄, 우하단 '넘겨보기 →' */
+.lst .brand, .lst .page { display: none; }
+.lst .photo { inset: 0; }
+.lst .grad { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,0) 16%, rgba(0,0,0,0) 40%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.85)); }
+.lst .hrow { position: absolute; top: 56px; left: 64px; right: 64px; font: 700 34px P; color: #fff; padding-bottom: 18px; border-bottom: 2px solid rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.lst .txt { position: absolute; left: 64px; right: 64px; bottom: 120px; color: #fff; }
+.lst .cat { display: inline-block; background: var(--lime); color: #1b1b1b; font: 700 32px P; padding: 8px 22px; border-radius: 999px; }
+.lst h2 { font: 800 76px P; line-height: 1.24; letter-spacing: -.035em; margin-top: 18px; word-break: keep-all; }
+.litem.cover h2 { font-size: 88px; }
+.lst h2 .hl { background: none; color: var(--lime); }
+.lst .info { margin-top: 20px; font: 500 33px P; line-height: 1.55; opacity: .96; }
+.lst .next { position: absolute; right: 64px; bottom: 50px; font: 600 30px P; color: #fff; }
+.lend { background: #fff; text-align: center; }
+.lend .hrow { color: #111; border-color: #111; text-shadow: none; text-align: left; }
+.lend h2 { color: #111; margin-top: 300px; font-size: 70px; }
+.lend h2 .hl, .lend .sub .hl { background: var(--lime); color: #111; padding: 0 6px; }
+.lend .sub { font: 800 60px P; color: #111; line-height: 1.38; margin-top: 50px; letter-spacing: -.03em; }
+.lend .icons { display: flex; justify-content: center; gap: 120px; margin-top: 70px; font: 600 30px P; color: #111; }
+.lend .icons div b { display: block; font-size: 90px; line-height: 1.1; margin-bottom: 8px; }
+.lend .pillcta { display: inline-block; margin-top: 46px; background: var(--lime); font: 700 34px P; color: #111; padding: 16px 36px; border-radius: 999px; }
+.lend .small { font: 500 32px P; color: #444; margin-top: 40px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -198,6 +222,11 @@ const T = {
   mgrid: s => `<h2>${rich(s.title)}</h2><div class="cards">${(s.cards || []).map(([k, v, d]) => `<div class="card"><div class="k">${esc(k)}</div><div class="v">${rich(v)}</div>${d ? `<div class="d">${rich(d)}</div>` : ''}</div>`).join('')}</div>${s.cta ? `<div class="gcta">${rich(s.cta)}</div>` : ''}`,
   mfollow: s => `${photo(s.image)}<div class="center"><p>${rich(s.text)}</p>
     <div class="pcard"><div class="logo">${esc(s.logo || '시우')}</div><div><div class="nm">${esc(s.name || '시우랑 어디가')}</div><div class="hd">${esc(s.handle || '')}</div></div><div class="btn">팔로우</div></div></div>`,
+  litem: s => `${photo(s.image)}<div class="grad"></div>
+    <div class="txt">${s.cat ? `<span class="cat">${esc(s.cat)}</span>` : ''}<h2>${rich(s.title)}</h2>${(s.info || []).length ? `<div class="info">${s.info.map(rich).join('<br>')}</div>` : ''}</div>${s.next === false ? '' : '<div class="next">넘겨보기 →</div>'}`,
+  lend: s => `<h2>${rich(s.title)}</h2><div class="sub">${rich(s.sub || '')}</div>
+    <div class="icons"><div><svg viewBox="0 0 24 24" width="92" height="92" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4C11.8 6.1 13.2 5 15.2 5c3.3 0 5.2 3.3 3.8 6.4C19 15.6 12 20 12 20z"/></svg><br>좋아요</div><div><svg viewBox="0 0 24 24" width="92" height="92" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12v18l-6-5-6 5z"/></svg><br>저장</div><div><svg viewBox="0 0 24 24" width="92" height="92" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M22 3 2 10l8 3 3 8z"/><path d="M22 3 10 13"/></svg><br>공유</div></div>
+    ${s.cta ? `<div class="pillcta">${rich(s.cta)}</div>` : ''}${s.small ? `<div class="small">${rich(s.small)}</div>` : ''}`,
   cta: s => s.keyword ? `<div class="small">${esc(s.small || '저장해두고 주말에 꺼내보세요')}</div>
     <h2>댓글에<span class="kw">${esc(s.keyword)}</span><br>남겨주세요</h2>
     <div class="desc">${rich(s.desc || '')}</div>
@@ -211,7 +240,7 @@ const T = {
 window.renderDeck = (deck) => {
   const n = deck.slides.length;
   document.getElementById('root').innerHTML = deck.slides.map((s, i) =>
-    `<section class="slide ${s.type} ${s.pos || ''} ${s.type.startsWith('m') ? 'mag' : ''}">${T[s.type](s)}${s.type.startsWith('m') ? `<div class="handle">${esc(deck.handle || '')}</div>${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}` : ''}
+    `<section class="slide ${s.type} ${s.pos || ''} ${s.type.startsWith('m') ? 'mag' : ''} ${s.type.startsWith('l') ? 'lst' : ''} ${s.cover ? 'cover' : ''}">${T[s.type](s)}${s.type.startsWith('l') ? `<div class="hrow">${esc(deck.handle || '')}</div>` : ''}${s.type.startsWith('m') ? `<div class="handle">${esc(deck.handle || '')}</div>${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}` : ''}
       <div class="brand"><span class="dot"></span>${esc(deck.brand || '시우랑 어디가')}</div>
       ${n > 1 ? `<div class="page">${i + 1}/${n}</div>` : ''}</section>`).join('');
   return document.fonts.ready.then(() => n);
