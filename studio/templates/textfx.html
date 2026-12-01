@@ -34,6 +34,7 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 .bar b  { color: var(--sun); }
 
 /* 등장 애니메이션 (Web Animations로 프레임 단위 제어) */
+@keyframes fade   { 0% { opacity: 0; transform: translateY(8px) } 100% { opacity: 1; transform: none } }
 @keyframes pop    { 0% { opacity: 0; transform: scale(.82) } 60% { opacity: 1; transform: scale(1.04) } 100% { opacity: 1; transform: scale(1) } }
 @keyframes punch  { 0% { opacity: 0; transform: scale(1.6) } 55% { opacity: 1; transform: scale(.94) } 100% { opacity: 1; transform: scale(1) } }
 @keyframes drop   { 0% { opacity: 0; transform: translateY(-30px) } 100% { opacity: 1; transform: none } }
@@ -41,7 +42,7 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 @keyframes write  { 0% { clip-path: inset(0 100% 0 0) } 100% { clip-path: inset(0 -5% 0 0) } }
 @keyframes bounce { 0% { opacity: 0; transform: scale(.3) rotate(-8deg) } 50% { opacity: 1; transform: scale(1.15) rotate(3deg) } 75% { transform: scale(.95) rotate(-2deg) } 100% { opacity: 1; transform: scale(1) rotate(-2deg) } }
 
-.base, .accent { animation: pop .28s ease-out both; }
+.base, .accent { animation: fade .18s ease-out both; }  /* 기본 자막은 조용히: 짧은 페이드만 */
 .pill   { animation: drop .25s ease-out both; }
 .num    { animation: punch .35s cubic-bezier(.2,.8,.2,1) both; }
 .hand   { animation: write .55s ease-out both; }
@@ -60,7 +61,7 @@ window.setText = (lines, pos) => {
   st.innerHTML = lines.map((x, i) => {
     if (typeof x === 'string') x = x.startsWith('*') ? { t: x.slice(1), s: 'accent' } : { t: x, s: 'base' };
     const t = esc(x.t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-    return `<div class="l ${x.s}" style="animation-delay:${(x.d ?? i * 0.12)}s">${t}</div>`;
+    return `<div class="l ${x.s}" style="animation-delay:${(x.d ?? 0)}s">${t}</div>`;
   }).join('');
   return document.fonts.ready.then(() => {
     const anims = document.getAnimations(); anims.forEach(a => a.pause());
