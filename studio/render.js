@@ -15,6 +15,7 @@ const path = require('path');
 
   // 이미지 경로는 JSON 파일 기준 상대경로 → file:// 절대경로로 변환
   for (const s of deck.slides) {
+    if (s.clips) { s.image = 'VIDEO'; continue; }  // 영상 배경 장은 글자 레이어만 투명 PNG로
     if (s.image && !/^(https?|file|data):/.test(s.image)) {
       s.image = 'file://' + path.resolve(path.dirname(jsonPath), s.image);
     }
@@ -24,12 +25,13 @@ const path = require('path');
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.join(__dirname, 'templates', 'carousel.html'));
   const n = await page.evaluate(d => window.renderDeck(d), deck);
+  await page.evaluate(() => { document.body.style.background = 'transparent'; });
   await page.waitForLoadState('networkidle');
 
   const slides = await page.$$('section.slide');
   for (let i = 0; i < n; i++) {
     const file = path.join(outDir, String(i + 1).padStart(2, '0') + '.png');
-    await slides[i].screenshot({ path: file });
+    await slides[i].screenshot({ path: file, omitBackground: true });
   }
   if (deck.caption) fs.writeFileSync(path.join(outDir, 'caption.txt'), deck.caption);
   await browser.close();
