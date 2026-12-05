@@ -188,6 +188,14 @@ body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-s
 .lend .icons div b { display: block; font-size: 90px; line-height: 1.1; margin-bottom: 8px; }
 .lend .pillcta { display: inline-block; margin-top: 46px; background: var(--lime); font: 700 34px P; color: #111; padding: 16px 36px; border-radius: 999px; }
 .lend .small { font: 500 32px P; color: #444; margin-top: 40px; line-height: 1.5; }
+
+/* 공식 제품 이미지 PiP (사용자 허용 2026-12-05): 영상 위 우상단 흰 카드 */
+.pip { position: absolute; top: 120px; right: 52px; width: 290px; background: #fff; border-radius: 26px; padding: 14px 14px 18px; box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+.pip img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; display: block; }
+.pip .pn { font: 700 22px P; color: #333; margin-top: 10px; line-height: 1.3; word-break: keep-all; }
+.pip .pp { font: 800 30px P; color: #E2552A; margin-top: 4px; }
+.pip .pp s { font: 600 22px P; color: #999; margin-right: 6px; }
+.pip .src { font: 500 17px P; color: #aaa; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -243,7 +251,7 @@ const T = {
 window.renderDeck = (deck) => {
   const n = deck.slides.length;
   document.getElementById('root').innerHTML = deck.slides.map((s, i) =>
-    `<section class="slide ${s.type} ${s.clips ? 'vid' : ''} ${s.pos || ''} ${s.type.startsWith('m') ? 'mag' : ''} ${s.type.startsWith('l') ? 'lst' : ''} ${s.cover ? 'cover' : ''}">${T[s.type](s)}${s.type.startsWith('l') ? `<div class="hrow">${esc(deck.handle || '')}</div>` : ''}${s.type.startsWith('m') ? `<div class="handle">${esc(deck.handle || '')}</div>${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}` : ''}
+    `<section class="slide ${s.type} ${s.clips ? 'vid' : ''} ${s.pos || ''} ${s.type.startsWith('m') ? 'mag' : ''} ${s.type.startsWith('l') ? 'lst' : ''} ${s.cover ? 'cover' : ''}">${T[s.type](s)}${s.pip ? `<div class="pip"><img src="${esc(s.pip.img)}"><div class="pn">${esc(s.pip.name)}</div><div class="pp">${s.pip.was ? `<s>${esc(s.pip.was)}</s>` : ''}${esc(s.pip.price)}</div><div class="src">${esc(s.pip.src || '공식 이미지')}</div></div>` : ''}${s.type.startsWith('l') ? `<div class="hrow">${esc(deck.handle || '')}</div>` : ''}${s.type.startsWith('m') ? `<div class="handle">${esc(deck.handle || '')}</div>${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}` : ''}
       <div class="brand"><span class="dot"></span>${esc(deck.brand || '시우랑 어디가')}</div>
       ${n > 1 ? `<div class="page">${i + 1}/${n}</div>` : ''}</section>`).join('');
   return document.fonts.ready.then(() => n);

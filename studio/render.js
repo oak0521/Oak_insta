@@ -15,6 +15,7 @@ const path = require('path');
 
   // 이미지 경로는 JSON 파일 기준 상대경로 → file:// 절대경로로 변환
   for (const s of deck.slides) {
+    if (s.pip && s.pip.img && !/^(https?|file|data):/.test(s.pip.img)) s.pip.img = 'file://' + path.resolve(path.dirname(jsonPath), s.pip.img);
     if (s.clips) { s.image = 'VIDEO'; continue; }  // 영상 배경 장은 글자 레이어만 투명 PNG로
     if (s.image && !/^(https?|file|data):/.test(s.image)) {
       s.image = 'file://' + path.resolve(path.dirname(jsonPath), s.image);
