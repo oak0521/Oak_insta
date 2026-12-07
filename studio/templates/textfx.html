@@ -23,7 +23,8 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
 #stage { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 60px; text-align: center; }
-.top { top: 300px; } .upper { top: 470px; } .mid { top: 760px; } .low { top: 1260px; }
+.top { top: 300px; } .upper { top: 470px; } .mid { top: 760px; } .low { top: 1260px; } .hooklow { top: 1120px; }
+.hooklow .l.scrim { background: linear-gradient(180deg, rgba(0,0,0,0) 950px, rgba(0,0,0,.5) 1120px, rgba(0,0,0,.5) 1500px, rgba(0,0,0,0) 1700px); }  /* 얼굴이 상단에 있는 첫 컷용 (2026-12-07 하남레고 V1) */
 .l { word-break: keep-all; line-height: 1.18; }
 
 .base   { font: 900 86px P; color: #fff; -webkit-text-stroke: 10px rgba(0,0,0,.6); paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.35); }
@@ -43,6 +44,7 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 .ttl   { font: 176px DONGLE; color: #FFF1C4; line-height: .78; text-shadow: 0 0 22px rgba(0,0,0,.55), 0 6px 14px rgba(0,0,0,.45); }
 .sub   { font: 66px GAMJA; color: #fff; margin-top: 18px; text-shadow: 0 0 6px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.8); }
 .place { font: 150px DONGLE; color: #FFF1C4; line-height: .8; text-shadow: 0 0 20px rgba(0,0,0,.6), 0 5px 12px rgba(0,0,0,.45); }
+.ttl b, .base b { color: var(--sun); font-weight: inherit; }  /* 표지·정보 문장 안 숫자 강조 (2026-12-07 하남레고: "5시간"/"8시간 반") */
 .label { font: 700 50px P; color: #111; background: #FFF2A8; padding: 8px 22px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
 
 /* 등장 애니메이션 (Web Animations로 프레임 단위 제어) */
@@ -69,6 +71,9 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 .vbox { font: 600 50px P; color: #fff; background: rgba(0,0,0,.78); padding: 10px 22px; border-radius: 4px; }
 .vtxt { font: 700 60px P; color: #fff; -webkit-text-stroke: 6px rgba(0,0,0,.55); paint-order: stroke fill; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
 .vbox, .vtxt { animation: none; }
+/* scrim: 복잡한 배경(트리 등) 위 표지·엔딩 자막 가독성용 상단 그라데이션. lines에 {"t":"","s":"scrim"} 추가 (2026-12-07 하남레고) */
+.l.scrim { position: fixed; left: 0; top: 0; width: 1080px; height: 1920px; z-index: -1; animation: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 300px, rgba(0,0,0,.5) 480px, rgba(0,0,0,.5) 900px, rgba(0,0,0,0) 1150px); }
 .still .l { animation: none !important; }  /* 같은 장소 연속 컷: 자막 고정 */
 </style>
 </head>
