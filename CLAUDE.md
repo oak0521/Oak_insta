@@ -19,6 +19,11 @@
 4. **제작** — `studio/reel.py`, `studio/render.js` 사용. 기획안 근거를 JSON에 주석이 아닌 benchmarks 문서에 남김
 5. **셀프 검수** — 프레임 시트로 전 컷 확인: 얼굴 규칙, 텍스트 가독성, 첫 컷 후킹
 
+## 콘텐츠 팀 (2026-12-07)
+- `/content-team <주제>`로 실행 (`.claude/skills/content-team/SKILL.md`). 에이전트는 `.claude/agents/`
+- researcher(최신 사실·확인일) ∥ benchmarker → planner → hook-critic ∥ structure-critic (7점 미만 재작성, 최대 2회) → **사용자 승인** → producer → qa
+- 노출 기준은 `studio/benchmarks/인스타_알고리즘_노트.md` (30일마다 갱신)
+
 ## 얼굴·인물 규칙
 
 - 시우(아이): 얼굴 노출 OK. 표정이 어색하면 AI로 자연스럽게 보정까지 허용
