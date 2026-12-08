@@ -109,6 +109,9 @@ def main():
                                  f"zoompan=z='1+{zm}*on/{frames}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':d={frames}:s={W}x{H}:fps={FPS}",
                                  grade]
         snow_in, fc = [], f"[0:v]{','.join(vf)},setsar=1"
+        for k, (bx, by, bw, bh) in enumerate(c.get('blur', [])):  # 낯선 사람 얼굴 영역 블러 (출력 화면 비율 x,y,w,h)
+            fc += (f"[pb{k}];[pb{k}]split[pa{k}][pc{k}];[pc{k}]crop={int(W*bw)}:{int(H*bh)}:{int(W*bx)}:{int(H*by)},"
+                   f"boxblur={c.get('blur_r', 10)}:2[pd{k}];[pa{k}][pd{k}]overlay={int(W*bx)}:{int(H*by)}")
         if c.get('snow'):  # 실제 스노우타임 인공눈 오버레이 (screen 블렌드)
             snow_in = ['-stream_loop', '-1', '-ss', str(i * 0.7 % 6), '-i', SNOW]
             fc += f",format=gbrp[b];[2:v]scale={W}:{H},format=gbrp[s];[b][s]blend=all_mode=screen:all_opacity={c.get('snow_amt', 0.9)}"

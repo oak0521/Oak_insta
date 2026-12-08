@@ -33,10 +33,10 @@ window.render = t => {
   h += `<div class="hd" style="opacity:${hdA}"><span class="a">${C.header.a}</span>${showB?`<span class="b">${C.header.b}</span>`:''}</div>`;
   const ck = C.clock.find(c=>t>=c.t0&&t<c.t1);
   if (ck) {
-    const k = C.clock.indexOf(ck), prev = k? C.clock[k-1].bar : 0;
+    const k = C.clock.indexOf(ck), prev = k? (C.clock[k-1].bar ?? 0) : 0;
     const w = prev + (ck.bar-prev)*ease((t-ck.t0)/0.6);
     const a = k? 1 : ease((t-ck.t0)/0.25);
-    h += `<div class="clk" style="opacity:${a}">${ck.html}</div><div class="bar" style="opacity:${a}"><div style="width:${w}%"></div></div>`;
+    h += `<div class="clk" style="opacity:${a}">${ck.html}</div>` + (ck.bar==null ? '' : `<div class="bar" style="opacity:${a}"><div style="width:${w}%"></div></div>`);  // bar:null = 칩만 (🎯 1/3 등)
   }
   const ln = C.lines.find(l=>t>=l.t0&&t<l.t1);
   if (ln) { const a=ease((t-ln.t0)/0.2); h += `<div class="ln" style="opacity:${a};transform:translateY(${(1-a)*8}px)">${ln.text}</div>`; }
