@@ -74,6 +74,14 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 /* scrim: 복잡한 배경(트리 등) 위 표지·엔딩 자막 가독성용 상단 그라데이션. lines에 {"t":"","s":"scrim"} 추가 (2026-12-07 하남레고) */
 .l.scrim { position: fixed; left: 0; top: 0; width: 1080px; height: 1920px; z-index: -1; animation: none;
   background: linear-gradient(180deg, rgba(0,0,0,0) 300px, rgba(0,0,0,.5) 480px, rgba(0,0,0,.5) 900px, rgba(0,0,0,0) 1150px); }
+
+/* info (2026-12-08 v3 하남레고, 사용자 확인 스타일): 상위 레고팩토리 릴스 공통 — 흰 고딕 + 검정 외곽, 상단 25~40% 중앙, 한 자막 2초 이상 유지
+   info : 큰 줄 Pretendard Black 92px, 외곽 12px / infos : 작은 줄 ExtraBold 64px, 외곽 9px. 숫자만 <b> 노랑 */
+.info  { font: 900 92px/1.18 P; color: #fff; -webkit-text-stroke: 12px #000; paint-order: stroke fill; text-shadow: 0 6px 16px rgba(0,0,0,.45); letter-spacing: -1px; }
+.infos { font: 800 64px/1.2 P; color: #fff; -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 4px 12px rgba(0,0,0,.45); margin-top: 8px; }
+.info b, .infos b { color: var(--sun); font-weight: inherit; }
+.info, .infos { animation: fade .2s ease-out both; }
+.cover { top: 820px; } .lowinfo { top: 1150px; }
 .still .l { animation: none !important; }  /* 같은 장소 연속 컷: 자막 고정 */
 </style>
 </head>
