@@ -103,8 +103,10 @@ def main():
             vf = base_vf + cover + [f"fps={FPS}", f"trim=start={pre}:duration={dur}", "setpts=PTS-STARTPTS", grade]
         else:  # 사진: 커버 크롭 + 느린 푸시인 (벤치마크 'slow push-in')
             inp = ['-loop', '1', '-t', str(dur), '-i', os.path.join(base, c['src'])]
+            zm = float(c.get('zoom', 0.05))          # 줌 끝 배율 증가량 (증빙 사진 줌인: 0.25 등)
+            fx, fy = c.get('focus', [0.5, 0.5])      # 줌 중심 (0~1)
             vf = crop_expr(c) + [f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase", f"crop={W*2}:{H*2}",
-                                 f"zoompan=z='1+0.05*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}",
+                                 f"zoompan=z='1+{zm}*on/{frames}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':d={frames}:s={W}x{H}:fps={FPS}",
                                  grade]
         snow_in, fc = [], f"[0:v]{','.join(vf)},setsar=1"
         if c.get('snow'):  # 실제 스노우타임 인공눈 오버레이 (screen 블렌드)
