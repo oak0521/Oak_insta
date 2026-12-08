@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path');
   const cfg = JSON.parse(fs.readFileSync(cfgP, 'utf8')), fps = +(fpsS || 30), n = Math.round(+durS * fps);
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.join(__dirname, 'templates', 'timeline.html'));
+  await p.goto('file://' + path.join(__dirname, 'templates', process.env.TIMELINE_TPL || 'timeline.html'));
   await p.evaluate(c => { window.CFG = c; }, cfg);
   let last = null, lastFile = null;
   for (let f = 0; f < n; f++) {
