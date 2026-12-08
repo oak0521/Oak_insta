@@ -36,6 +36,9 @@ GRADES = {
     'warm_night': "eq=contrast=1.10:saturation=1.18:gamma=0.97,colorbalance=rs=0.03:bs=-0.03:rm=0.03:bm=-0.02:rh=0.02:bh=-0.03,"
                   "curves=all='0/0 0.12/0.08 0.5/0.52 1/1'",
     'natural': "eq=contrast=1.04:saturation=1.08",
+    # 밝은 실내 랜드마크(트리 등) '인스타 감성': 밝고 쨍하게, 하이라이트 웜·그림자 살짝 쿨, 선명도 업 (2026-12-08 하남 레고 표지)
+    'bright_pop': "hqdn3d=1.2:1.2:0:0,eq=contrast=1.12:brightness=0.03:saturation=1.24:gamma=1.06,"
+                  "colorbalance=rh=0.06:gh=0.02:bh=-0.05:rs=-0.03:bs=0.04,unsharp=7:7:1.3:5:5:0.0",
 }
 
 
@@ -100,14 +103,14 @@ def main():
                 trf = os.path.join(tmp, f'{i}.trf')
                 run(['ffmpeg', '-y', *inp, '-vf', ','.join(base_vf + [f"vidstabdetect=shakiness=6:accuracy=12:result={trf}"]), '-f', 'null', '-'])
                 base_vf += [f"vidstabtransform=input={trf}:smoothing=18:zoom=4:optzoom=0", "unsharp=5:5:0.6"]
-            vf = base_vf + cover + [f"fps={FPS}", f"trim=start={pre}:duration={dur}", "setpts=PTS-STARTPTS", grade]
+            vf = base_vf + cover + [f"fps={FPS}", f"trim=start={pre}:duration={dur}", "setpts=PTS-STARTPTS", GRADES[c['grade']] if c.get('grade') else grade]
         else:  # 사진: 커버 크롭 + 느린 푸시인 (벤치마크 'slow push-in')
             inp = ['-loop', '1', '-t', str(dur), '-i', os.path.join(base, c['src'])]
             zm = float(c.get('zoom', 0.05))          # 줌 끝 배율 증가량 (증빙 사진 줌인: 0.25 등)
             fx, fy = c.get('focus', [0.5, 0.5])      # 줌 중심 (0~1)
             vf = crop_expr(c) + [f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase", f"crop={W*2}:{H*2}",
                                  f"zoompan=z='1+{zm}*on/{frames}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':d={frames}:s={W}x{H}:fps={FPS}",
-                                 grade]
+                                 GRADES[c['grade']] if c.get('grade') else grade]
         snow_in, fc = [], f"[0:v]{','.join(vf)},setsar=1"
         for k, (bx, by, bw, bh) in enumerate(c.get('blur', [])):  # 낯선 사람 얼굴 영역 블러 (출력 화면 비율 x,y,w,h)
             fc += (f"[pb{k}];[pb{k}]split[pa{k}][pc{k}];[pc{k}]crop={int(W*bw)}:{int(H*bh)}:{int(W*bx)}:{int(H*by)},"

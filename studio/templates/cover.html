@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* 릴스 커버 1080x1920. 글자는 프로필 그리드(3:4, y 240~1680) 안에만 둔다 */
+@font-face{font-family:P;font-weight:900;src:url(../fonts/Pretendard-Black.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(../fonts/Pretendard-ExtraBold.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P;background:#000}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.fade{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.28) 45%,rgba(0,0,0,.5))}
+.box{position:absolute;left:0;right:0;bottom:var(--bottom,330px);text-align:center;word-break:keep-all}
+.lb{display:inline-block;background:#111;color:#fff;font:800 46px/1 P;padding:16px 28px;border-radius:14px}
+h1{margin:26px 40px 0;font:900 136px/1.12 P;color:#fff;letter-spacing:-3px;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 8px 24px rgba(0,0,0,.5)}
+h1 b{color:#FFD23F}
+.chip{display:inline-block;margin-top:30px;background:#FFD23F;color:#111;font:900 50px/1 P;padding:18px 34px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+</style></head><body><img id="bg"><div class="fade"></div><div class="box" id="box"></div>
+<script>
+window.render=c=>{document.getElementById('bg').src=c.bg;
+ document.getElementById('box').innerHTML=`<div class="lb">${c.label}</div><h1>${c.title}</h1>`+(c.chip?`<div class="chip">${c.chip}</div>`:'');
+ return new Promise(r=>{const i=document.getElementById('bg');i.complete?r():i.onload=r});};
+</script></body></html>
