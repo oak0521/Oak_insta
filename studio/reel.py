@@ -32,6 +32,7 @@ CREAM = '0xFFF8EE'
 SNOW = os.path.join(HERE, 'fx', 'snow.mp4')  # fx_snow.py로 생성
 
 GRADES = {
+    'xmas_clean': "eq=contrast=1.07:brightness=0.025:saturation=1.12:gamma=1.07,colorbalance=rs=-0.02:bs=0.03:rm=-0.02:bm=0.01:rh=0.02:bh=-0.01,vibrance=intensity=0.15,unsharp=5:5:0.4",  # 실내 조명 누런기 빼고 밝게 (2026-12-12 별마당)
     'autumn_pop': "eq=contrast=1.08:saturation=1.15:gamma=1.02,vibrance=intensity=0.25,colorbalance=rs=0.04:bs=-0.03:rm=0.03:bm=-0.03,unsharp=5:5:0.4",  # 2026-12-12 버스 썸네일 보정 기준 (단풍 팝)
     # 야간 조명 씬: 블랙 포인트 내리고 하이라이트 골드, 채도 약간 업 (벤치마크 '따뜻한 골드 하이콘트라스트')
     'warm_night': "eq=contrast=1.10:saturation=1.18:gamma=0.97,colorbalance=rs=0.03:bs=-0.03:rm=0.03:bm=-0.02:rh=0.02:bh=-0.03,"
@@ -98,13 +99,15 @@ def main():
             src = os.path.join(base, c['src'])
             pre = 0.5 if c.get('stab') else 0  # 손떨림 보정 앞뒤 여유
             ss = max(0, float(c.get('start', 0)) - pre)
-            inp = ['-ss', str(ss), '-t', str(dur + 2 * pre), '-i', src]
+            sp = float(c.get('speed', 1.0))  # 0.6 = 슬로모션 (빠른 무빙 전경용, 2026-12-12 별마당)
+            src_dur = dur * sp
+            inp = ['-ss', str(ss), '-t', str(src_dur + 2 * pre), '-i', src]
             base_vf = crop_expr(c) + [f"scale=-2:{int(H * 1.15) if c.get('stab') else H}:flags=lanczos"]
             if c.get('stab'):
                 trf = os.path.join(tmp, f'{i}.trf')
                 run(['ffmpeg', '-y', *inp, '-vf', ','.join(base_vf + [f"vidstabdetect=shakiness=6:accuracy=12:result={trf}"]), '-f', 'null', '-'])
                 base_vf += [f"vidstabtransform=input={trf}:smoothing=18:zoom=4:optzoom=0", "unsharp=5:5:0.6"]
-            vf = base_vf + cover + [f"fps={FPS}", f"trim=start={pre}:duration={dur}", "setpts=PTS-STARTPTS", GRADES[c['grade']] if c.get('grade') else grade]
+            vf = base_vf + cover + [f"fps={FPS}", f"trim=start={pre}:duration={src_dur}", f"setpts=(PTS-STARTPTS)/{sp}", f"fps={FPS}", GRADES[c['grade']] if c.get('grade') else grade]
         else:  # 사진: 커버 크롭 + 느린 푸시인 (벤치마크 'slow push-in')
             inp = ['-loop', '1', '-t', str(dur), '-i', os.path.join(base, c['src'])]
             zm = float(c.get('zoom', 0.05))          # 줌 끝 배율 증가량 (증빙 사진 줌인: 0.25 등)

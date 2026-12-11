@@ -82,6 +82,17 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
 .info b, .infos b { color: var(--sun); font-weight: inherit; }
 .info, .infos { animation: fade .2s ease-out both; }
 .cover { top: 820px; } .lowinfo { top: 1150px; }
+/* POV형 (2026-12-12 별마당 피드백: 자막이 얼굴 가림·예능자막 촌스러움 → 제목은 상단 크게, 본문은 하단 작게, 외곽선 없이 그림자만)
+   povk: "POV:" 작은 줄 / pov: 큰 제목 / vsoft: 하단 한 줄 (pos low) / topscrim: 상단 은은한 그라데이션 */
+.povk  { font: 800 58px P; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.55); letter-spacing: 1px; margin-bottom: 6px; }
+.pov   { white-space: pre-line; font: 900 100px/1.14 P; color: #fff; text-shadow: 0 4px 26px rgba(0,0,0,.55), 0 1px 4px rgba(0,0,0,.4); letter-spacing: -3px; }
+.pov b { color: #FFE27A; font-weight: inherit; }
+.vsoft { font: 700 56px P; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.6); }
+.povk, .pov, .vsoft { animation: fade .25s ease-out both; }
+.l.topscrim { position: fixed; left: 0; top: 0; width: 1080px; height: 1920px; z-index: -1; animation: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.42) 0px, rgba(0,0,0,.30) 520px, rgba(0,0,0,0) 900px); }
+.l.botscrim { position: fixed; left: 0; top: 0; width: 1080px; height: 1920px; z-index: -1; animation: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 1050px, rgba(0,0,0,.35) 1300px, rgba(0,0,0,.35) 1450px, rgba(0,0,0,0) 1650px); }
 .still .l { animation: none !important; }  /* 같은 장소 연속 컷: 자막 고정 */
 </style>
 </head>
