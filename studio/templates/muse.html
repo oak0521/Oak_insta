@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<!-- 툴 튜토리얼형 캐러셀 (레퍼런스 @myo.saedek 뮤즈 캐러셀 2026-12-10)
+     캡처 대신 채팅·앱 화면을 큰 글씨로 재구성. theme: meta(메타 블루) | insta(인스타 그라데이션) -->
+<style>
+@font-face { font-family: P; font-weight: 500; src: url(../fonts/Pretendard-Medium.woff2) format('woff2'); }
+@font-face { font-family: P; font-weight: 700; src: url(../fonts/Pretendard-Bold.woff2) format('woff2'); }
+@font-face { font-family: P; font-weight: 800; src: url(../fonts/Pretendard-ExtraBold.woff2) format('woff2'); }
+@font-face { font-family: P; font-weight: 900; src: url(../fonts/Pretendard-Black.woff2) format('woff2'); }
+@font-face { font-family: PEN; src: url(../fonts/NanumPenScript-Regular.ttf); }
+:root {
+  --ink: #1C2B33;      /* 메타 다크 */
+  --sub: #5B6B73;
+  --bg: #F3F6FA;
+  --blue: #0866FF;     /* 메타 블루 */
+  --blue2: #0064E0;
+  --hl: #FFE58A;       /* 형광펜 */
+  --ig: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
+  --accent: var(--blue);
+  --accentbg: var(--blue);
+}
+.insta { --accent: #D62976; --accentbg: var(--ig); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-spacing: -0.03em; }
+section.slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--bg); }
+section.slide::after { content: ''; position: absolute; right: -260px; bottom: -260px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, rgba(8,102,255,.10), transparent 70%); }
+.insta section.slide::after { background: radial-gradient(circle, rgba(214,41,118,.10), transparent 70%); }
+.wrap { position: absolute; inset: 0; padding: 88px 72px 0; z-index: 1; }
+.brand { position: absolute; left: 72px; bottom: 50px; font-weight: 800; font-size: 28px; color: var(--sub); z-index: 2; }
+.page { position: absolute; right: 72px; bottom: 50px; font-weight: 700; font-size: 26px; color: #9AA6AC; z-index: 2; }
+.chip { display: inline-block; padding: 14px 30px; border-radius: 16px; font-weight: 800; font-size: 34px; background: var(--ink); color: #fff; }
+.chip.ig { background: var(--accentbg); }
+h1 { font-weight: 900; font-size: 96px; line-height: 1.18; margin-top: 44px; word-break: keep-all; }
+h2 { font-weight: 900; font-size: 74px; line-height: 1.2; word-break: keep-all; display: flex; align-items: center; gap: 22px; }
+.num { flex: none; width: 84px; height: 84px; border-radius: 50%; background: var(--accentbg); color: #fff; font-size: 48px; display: grid; place-items: center; }
+.lead { font-weight: 700; font-size: 44px; line-height: 1.42; margin-top: 26px; color: var(--ink); word-break: keep-all; }
+em { font-style: normal; color: var(--accent); }
+.insta em { background: var(--ig); -webkit-background-clip: text; background-clip: text; color: transparent; }
+mark { background: linear-gradient(transparent 52%, var(--hl) 52%); color: inherit; padding: 0 4px; }
+.pen { font-family: PEN; font-size: 66px; color: var(--ink); line-height: 1.05; position: absolute; transform: rotate(-4deg); }
+/* 채팅 */
+.chat { position: absolute; left: 72px; right: 72px; }
+.me { margin-left: auto; width: fit-content; max-width: 820px; background: var(--accentbg); color: #fff; font-weight: 800; font-size: 42px; line-height: 1.35; padding: 30px 40px; border-radius: 40px 40px 8px 40px; box-shadow: 0 16px 40px rgba(8,102,255,.25); word-break: keep-all; }
+.insta .me { box-shadow: 0 16px 40px rgba(214,41,118,.25); }
+.ai { display: flex; gap: 22px; margin-top: 40px; align-items: flex-start; }
+.ava { flex: none; width: 92px; text-align: center; font-weight: 800; font-size: 24px; color: var(--sub); }
+.ava i { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 28px; background: #fff; font-style: normal; font-size: 50px; box-shadow: 0 8px 24px rgba(28,43,51,.10); margin-bottom: 8px; }
+.card { flex: 1; background: #fff; border-radius: 40px; padding: 44px 48px; box-shadow: 0 20px 60px rgba(28,43,51,.12); }
+.card .t { font-weight: 900; font-size: 44px; line-height: 1.3; margin-bottom: 26px; word-break: keep-all; }
+.card ol { list-style: none; counter-reset: c; }
+.card li { counter-increment: c; position: relative; padding-left: 66px; font-weight: 700; font-size: 38px; line-height: 1.42; margin-top: 24px; word-break: keep-all; }
+.card li::before { content: counter(c); position: absolute; left: 0; top: 2px; width: 48px; height: 48px; border-radius: 50%; background: #E8F0FF; color: var(--blue); font-weight: 900; font-size: 28px; display: grid; place-items: center; }
+.insta .card li::before { background: #FCE7F1; color: #D62976; }
+.card li small { display: block; font-weight: 500; font-size: 31px; color: var(--sub); margin-top: 4px; }
+.tag { position: absolute; background: var(--ink); color: #fff; font-weight: 800; font-size: 34px; padding: 18px 30px; border-radius: 999px; transform: rotate(-3deg); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+/* 표지 비주얼 */
+.cv { position: absolute; left: 72px; right: 72px; bottom: 150px; }
+</style></head><body><div id="deck"></div>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<em>$1</em>').replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\n/g, '<br>');
+const pen = p => p ? `<div class="pen" style="left:${p.x}px;top:${p.y}px">${rich(p.t)}</div>` : '';
+const chat = (c, top) => `<div class="chat" style="top:${top}px">
+  ${c.me ? `<div class="me">${rich(c.me)}</div>` : ''}
+  <div class="ai"><div class="ava"><i>✨</i>Muse</div><div class="card">
+    ${c.t ? `<div class="t">${rich(c.t)}</div>` : ''}
+    ${c.list ? `<ol>${c.list.map(x => { const [a, b] = Array.isArray(x) ? x : [x]; return `<li>${rich(a)}${b ? `<small>${rich(b)}</small>` : ''}</li>`; }).join('')}</ol>` : ''}
+  </div></div></div>`;
+const T = {
+  cover: s => `<div class="wrap"><span class="chip ${s.chipIg ? 'ig' : ''}">${esc(s.chip)}</span><h1>${rich(s.title)}</h1>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}</div>
+    ${chat(s.chat, s.chatTop || 700)}${pen(s.pen)}`,
+  chat: s => `<div class="wrap"><h2>${s.n ? `<span class="num">${esc(s.n)}</span>` : ''}${rich(s.title)}</h2>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}</div>
+    ${chat(s.chat, s.chatTop || 440)}${pen(s.pen)}${s.tag ? `<div class="tag" style="left:${s.tag.x}px;top:${s.tag.y}px">${rich(s.tag.t)}</div>` : ''}`,
+};
+window.renderDeck = deck => {
+  document.body.className = deck.theme || 'meta';
+  const n = deck.slides.length;
+  document.getElementById('deck').innerHTML = deck.slides.map((s, i) =>
+    `<section class="slide">${T[s.type](s)}<div class="brand">${esc(deck.brand || '')}</div><div class="page">${i + 1}/${deck.total || n}</div></section>`).join('');
+  return n;
+};
+</script></body></html>

@@ -25,7 +25,7 @@ const path = require('path');
 
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.join(__dirname, 'templates', 'carousel.html'));
+  await page.goto('file://' + path.join(__dirname, 'templates', deck.template || 'carousel.html'));
   const n = await page.evaluate(d => window.renderDeck(d), deck);
   await page.evaluate(() => { document.body.style.background = 'transparent'; });
   await page.waitForLoadState('networkidle');
