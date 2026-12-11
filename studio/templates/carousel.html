@@ -196,6 +196,28 @@ body { background: #ccc; font-family: P, sans-serif; color: var(--ink); letter-s
 .pip .pp { font: 800 30px P; color: #E2552A; margin-top: 4px; }
 .pip .pp s { font: 600 22px P; color: #999; margin-right: 6px; }
 .pip .src { font: 500 17px P; color: #aaa; margin-top: 4px; }
+
+/* 튜토리얼형 (2026-12-12, 벤치마크 @myo.saedek 뮤즈 캐러셀): 상단 문구 + 폰 캡처 + 번호 콜아웃 */
+.tcover, .tut { padding: 92px 64px 0; }
+.tcover .chip, .tut .chip { font-size: 30px; }
+.tcover h1 { font-weight: 900; font-size: 96px; line-height: 1.16; margin-top: 34px; word-break: keep-all; }
+.tcover h1 em, .tut h2 em { font-style: normal; color: var(--main); }
+.tcover p { font-weight: 700; font-size: 38px; line-height: 1.45; margin-top: 26px; opacity: .8; word-break: keep-all; }
+.tut .step { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--main); color: #fff; font-weight: 900; font-size: 46px; vertical-align: middle; margin-right: 20px; }
+.tut h2 { display: inline; font-weight: 900; font-size: 66px; line-height: 1.2; vertical-align: middle; word-break: keep-all; }
+.tut .sub { font-weight: 700; font-size: 36px; line-height: 1.45; margin-top: 26px; word-break: keep-all; }
+.phones { position: absolute; left: 0; right: 0; bottom: 120px; display: flex; justify-content: center; gap: 40px; }
+.phone { width: 420px; height: 700px; border-radius: 52px; background: #fff; border: 10px solid var(--ink); overflow: hidden; box-shadow: 0 24px 60px rgba(31,42,68,.18); }
+.phones.one .phone { width: 500px; height: 740px; }
+.tcover .phones .phone { height: 540px; }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.phone.empty { display: grid; place-items: center; font-weight: 800; font-size: 34px; color: rgba(31,42,68,.3); background: repeating-linear-gradient(45deg, #fff, #fff 22px, #FBF1E3 22px, #FBF1E3 44px); }
+.callout { position: absolute; background: #fff; border-radius: 28px; padding: 22px 28px; font-weight: 800; font-size: 32px; line-height: 1.35; box-shadow: 0 10px 30px rgba(31,42,68,.18); max-width: 520px; word-break: keep-all; z-index: 3; }
+.callout b { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--main); color: #fff; font-size: 28px; margin-right: 12px; }
+.note { position: absolute; z-index: 3; background: var(--sun); padding: 22px 30px; border-radius: 10px; font-weight: 800; font-size: 34px; line-height: 1.35; transform: rotate(-3deg); box-shadow: 0 8px 20px rgba(0,0,0,.12); max-width: 560px; word-break: keep-all; }
+.tut .points { list-style: none; margin-top: 56px; display: flex; flex-direction: column; gap: 26px; }
+.tut .points li { background: #fff; border-radius: 30px; padding: 34px 40px; font-weight: 800; font-size: 40px; line-height: 1.35; box-shadow: 0 6px 0 var(--line); word-break: keep-all; }
+.tut .points li::before { content: '✔️ '; }
 </style>
 </head>
 <body>
@@ -207,7 +229,15 @@ const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>')
 const photo = src => src === 'VIDEO' ? '' : src ? `<div class="photo" style="background-image:url('${esc(src)}')"></div>` : `<div class="photo empty"></div>`;
 const chips = arr => (arr || []).map((c, i) => `<span class="chip ${i === 0 ? 'main' : (c.includes('무료') ? 'mint' : '')}">${esc(c)}</span>`).join('');
 
+// ==단어== → 탠저린 글자 (튜토리얼형)
+const em = s => rich(s).replace(/==(.+?)==/g, '<em>$1</em>');
+const phones = arr => { const a = arr && arr.length ? arr : [null]; return `<div class="phones ${a.length === 1 ? 'one' : ''}">${a.map(src => src ? `<div class="phone"><img src="${esc(src)}"></div>` : `<div class="phone empty">캡처 자리</div>`).join('')}</div>`; };
 const T = {
+  tcover: s => `<span class="chip main">${esc(s.label || '')}</span><h1>${em(s.title)}</h1>${s.sub ? `<p>${em(s.sub)}</p>` : ''}${phones(s.shots)}`,
+  tut: s => `${s.step ? `<span class="step">${esc(s.step)}</span>` : ''}<h2>${em(s.title)}</h2>${s.sub ? `<div class="sub">${em(s.sub)}</div>` : ''}
+    ${s.points ? `<ul class="points">${s.points.map(p => `<li>${em(p)}</li>`).join('')}</ul>` : ''}${s.points ? '' : phones(s.shots)}
+    ${(s.callouts || []).map(c => `<div class="callout" style="left:${c.x}px;top:${c.y}px">${c.n ? `<b>${esc(c.n)}</b>` : ''}${em(c.t)}</div>`).join('')}
+    ${s.note ? `<div class="note" style="left:${s.note.x}px;top:${s.note.y}px">${em(s.note.t)}</div>` : ''}`,
   hero: s => `${photo(s.image)}<div class="shade"></div><div class="top"><div class="chips">${chips(s.chips)}</div><h1>${rich(s.title)}</h1>${s.sub ? `<p>${rich(s.sub)}</p>` : ''}</div>`,
   cover: s => `${photo(s.image)}<div class="panel"><div class="chips">${chips(s.chips)}</div><h1>${rich(s.title)}</h1>${s.sub ? `<p>${rich(s.sub)}</p>` : ''}</div>`,
   shot: s => `${photo(s.image)}<div class="bubble">${s.label ? `<small>${esc(s.label)}</small>` : ''}${rich(s.text)}</div>`,
