@@ -35,6 +35,8 @@ GRADES = {
     'xmas_clean': "eq=contrast=1.07:brightness=0.025:saturation=1.12:gamma=1.07,colorbalance=rs=-0.02:bs=0.03:rm=-0.02:bm=0.01:rh=0.02:bh=-0.01,vibrance=intensity=0.15,unsharp=5:5:0.4",  # 실내 조명 누런기 빼고 밝게 (2026-12-12 별마당)
     'autumn_pop': "eq=contrast=1.08:saturation=1.15:gamma=1.02,vibrance=intensity=0.25,colorbalance=rs=0.04:bs=-0.03:rm=0.03:bm=-0.03,unsharp=5:5:0.4",  # 2026-12-12 버스 썸네일 보정 기준 (단풍 팝)
     # 야간 조명 씬: 블랙 포인트 내리고 하이라이트 골드, 채도 약간 업 (벤치마크 '따뜻한 골드 하이콘트라스트')
+    'xmas_glow': "eq=contrast=1.08:brightness=0.02:saturation=1.14:gamma=1.05,colorbalance=rs=-0.02:bs=0.03:rm=-0.02:bm=0.01:rh=0.02:bh=-0.01,vibrance=intensity=0.18,unsharp=5:5:0.4,"
+                 "format=gbrp,split[gla][glb];[glb]curves=all='0/0 0.6/0 0.85/0.6 1/1',gblur=sigma=18[glg];[gla][glg]blend=all_mode=screen:all_opacity=0.7",  # xmas_clean + 조명 하이라이트 글로우 (2026-12-12 별마당 v3)
     'warm_night': "eq=contrast=1.10:saturation=1.18:gamma=0.97,colorbalance=rs=0.03:bs=-0.03:rm=0.03:bm=-0.02:rh=0.02:bh=-0.03,"
                   "curves=all='0/0 0.12/0.08 0.5/0.52 1/1'",
     'natural': "eq=contrast=1.04:saturation=1.08",
