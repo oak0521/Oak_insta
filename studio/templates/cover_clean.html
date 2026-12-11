@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* 깔끔형 릴스 커버 1080x1920 (2026-12-12 피드백: 검정 외곽선·노란 박스·큰 이모지 촌스러움 → 그림자만, 이모지 작게, 박스 없음) */
+@font-face{font-family:P;font-weight:900;src:url(../fonts/Pretendard-Black.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(../fonts/Pretendard-ExtraBold.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(../fonts/Pretendard-Bold.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P;background:#000}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(to bottom,rgba(0,40,90,.18),rgba(0,40,90,0))}
+.box{position:absolute;left:0;right:0;top:var(--top,330px);text-align:center;color:#fff;word-break:keep-all;text-shadow:0 3px 24px rgba(0,25,60,.45),0 1px 4px rgba(0,25,60,.35)}
+h1{margin:0;font:900 124px/1.1 P;letter-spacing:-4px}
+h1 i{font-style:normal;font-size:.5em;vertical-align:.35em;margin-left:10px}
+.s{margin-top:24px;font:800 66px/1.25 P;letter-spacing:-2px}
+.s b{color:#FFE27A}
+.s i{font-style:normal;font-size:.62em;vertical-align:.18em;margin-left:6px}
+.t{margin-top:30px;font:700 40px/1 P;letter-spacing:-.5px;opacity:.96}
+.t:before,.t:after{content:'';display:inline-block;width:46px;height:3px;background:rgba(255,255,255,.85);vertical-align:.32em;margin:0 18px;border-radius:2px}
+</style></head><body><img id="bg"><div class="veil"></div><div class="box" id="box"></div>
+<script>
+window.render=c=>{document.getElementById('bg').src=c.bg;const b=document.getElementById('box');if(c.top)b.style.setProperty('--top',c.top+'px');if(c.noveil)document.querySelector('.veil').style.display='none';
+ b.innerHTML=`<h1>${c.title}</h1>`+(c.sub?`<div class="s">${c.sub}</div>`:'')+(c.tag?`<div class="t">${c.tag}</div>`:'');
+ return new Promise(r=>{const i=document.getElementById('bg');i.complete?r():i.onload=r});};
+</script></body></html>
