@@ -6,3 +6,4 @@ ready/
 studio/fx/
 studio/samples/list/
 studio/samples/*.mp4
+__pycache__/
