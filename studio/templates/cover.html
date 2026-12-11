@@ -9,10 +9,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P;back
 .lb{display:inline-block;background:#111;color:#fff;font:800 46px/1 P;padding:16px 28px;border-radius:14px}
 h1{margin:26px 40px 0;font:900 136px/1.12 P;color:#fff;letter-spacing:-3px;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 8px 24px rgba(0,0,0,.5)}
 h1 b{color:#FFD23F}
+h1 small{display:block;font-size:.6em;line-height:1.25;letter-spacing:-2px;margin-top:6px}
 .chip{display:inline-block;margin-top:30px;background:#FFD23F;color:#111;font:900 50px/1 P;padding:18px 34px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 </style></head><body><img id="bg"><div class="fade"></div><div class="box" id="box"></div>
 <script>
 window.render=c=>{document.getElementById('bg').src=c.bg;if(c.bottom)document.getElementById('box').style.setProperty('--bottom',c.bottom+'px');if(c.nofade)document.querySelector('.fade').style.display='none';if(c.top&&!c.nofade){document.querySelector('.fade').style.cssText='top:0;bottom:auto;background:linear-gradient(to top,rgba(0,0,0,0),rgba(0,0,0,.25) 45%,rgba(0,0,0,.45))';}
- document.getElementById('box').innerHTML=`<div class="lb">${c.label}</div><h1>${c.title}</h1>`+(c.chip?`<div class="chip">${c.chip}</div>`:'');
+ document.getElementById('box').innerHTML=(c.label?`<div class="lb">${c.label}</div>`:'')+`<h1>${c.title}</h1>`+(c.chip?`<div class="chip">${c.chip}</div>`:'');
  return new Promise(r=>{const i=document.getElementById('bg');i.complete?r():i.onload=r});};
 </script></body></html>

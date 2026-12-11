@@ -32,6 +32,7 @@ CREAM = '0xFFF8EE'
 SNOW = os.path.join(HERE, 'fx', 'snow.mp4')  # fx_snow.py로 생성
 
 GRADES = {
+    'autumn_pop': "eq=contrast=1.08:saturation=1.15:gamma=1.02,vibrance=intensity=0.25,colorbalance=rs=0.04:bs=-0.03:rm=0.03:bm=-0.03,unsharp=5:5:0.4",  # 2026-12-12 버스 썸네일 보정 기준 (단풍 팝)
     # 야간 조명 씬: 블랙 포인트 내리고 하이라이트 골드, 채도 약간 업 (벤치마크 '따뜻한 골드 하이콘트라스트')
     'warm_night': "eq=contrast=1.10:saturation=1.18:gamma=0.97,colorbalance=rs=0.03:bs=-0.03:rm=0.03:bm=-0.02:rh=0.02:bh=-0.03,"
                   "curves=all='0/0 0.12/0.08 0.5/0.52 1/1'",
