@@ -1,11 +1,11 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-/* 카페 카드 v2 (2026-12-12). 레퍼: @yes.kidszone Df6Y1T1n1UL(풀블리드+하단 그라데이션+좌측 정렬), @hambo_kka DgMQihamWZl(좌상단 핸들+가는 선, 이모지 정보 줄)
+/* 카페 카드 v2 (2026-12-12). 옵션 accent:"#색" → 지역 필·구분선 포인트·장 번호에 포인트 컬러 1색. 레퍼: @yes.kidszone Df6Y1T1n1UL(풀블리드+하단 그라데이션+좌측 정렬), @hambo_kka DgMQihamWZl(좌상단 핸들+가는 선, 이모지 정보 줄)
    규칙: 검정 스트로크 X, 노랑 글씨 X, 흰/노랑 박스 칩 X → 흰 글씨 + 굵기 차이 + 부드러운 그림자, 라벨은 반투명 유리 필 하나만
    릴스 UI 피하기: 글자는 x 64~940, y 1120~1700 */
 @font-face{font-family:P;font-weight:800;src:url(../fonts/Pretendard-ExtraBold.woff2)}
 @font-face{font-family:P;font-weight:700;src:url(../fonts/Pretendard-Bold.woff2)}
 @font-face{font-family:P;font-weight:500;src:url(../fonts/Pretendard-Medium.woff2)}
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P;background:#111;color:#fff;word-break:keep-all}
+html,body{--ac:transparent;margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P;background:#111;color:#fff;word-break:keep-all}
 #ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sc{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 17%,rgba(0,0,0,0) 46%,rgba(12,9,7,.62) 62%,rgba(12,9,7,.9) 80%,rgba(12,9,7,.95) 100%)}
 .top{position:absolute;left:64px;right:64px;top:150px;display:flex;align-items:center;gap:22px;font:700 32px/1 P;text-shadow:0 1px 8px rgba(0,0,0,.35)}
@@ -19,12 +19,17 @@ h1{margin:26px 0 0;font:800 108px/1.08 P;letter-spacing:-3px}
 .hr{margin:36px 0 30px;height:1.5px;background:rgba(255,255,255,.28)}
 .row{display:flex;gap:16px;font:500 35px/1.55 P;letter-spacing:-.5px}
 .row i{font-style:normal;width:44px;flex:none}
+.ac .pill{background:var(--ac);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ac .hr{height:0;margin:30px 0 30px;border-top:1.5px solid rgba(255,255,255,.28);position:relative}
+.ac .hr:before{content:'';position:absolute;left:0;top:-4px;width:84px;height:6px;border-radius:3px;background:var(--ac)}
+.ac .top b{color:var(--ac);font-weight:800;filter:brightness(1.25)}
+.ac h1 em{font-style:normal;color:var(--ac);filter:brightness(1.2)}
 .note{margin-top:22px;font:500 25px/1.3 P;opacity:.55}
 </style></head><body><img id="ph"><div class="sc"></div><div id="ov"></div>
 <script>
-window.render=c=>{document.getElementById('ph').src=c.photo;
+window.render=c=>{if(c.accent){document.body.classList.add('ac');document.body.style.setProperty('--ac',c.accent)}document.getElementById('ph').src=c.photo;
  document.getElementById('ov').innerHTML=
-  `<div class="top"><span>시우랑 어디가</span><span class="ln"></span><span class="no">${c.no}</span></div>`+
+  `<div class="top"><span>시우랑 어디가</span><span class="ln"></span><span class="no">${c.accent?c.no.replace(/^(\d+)/,'<b>$1</b>'):c.no}</span></div>`+
   (c.credit?`<div class="cr">📷 ${c.credit}</div>`:'')+
   `<div class="info"><span class="pill">${c.area}</span><h1>${c.name}</h1><div class="one">${c.line}</div><div class="hr"></div>`+
   (c.rows||[]).map(r=>`<div class="row"><i>${r[0]}</i><span>${r[1]}</span></div>`).join('')+
