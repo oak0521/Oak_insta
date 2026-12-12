@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<!-- 뮤즈 모션그래픽 릴스 (2026-12-12). studio/motion.js가 window.seek(ms)로 프레임 단위 렌더.
+     요소 애니메이션은 CSS keyframes(전역 0초 기준 delay, fill both), 장면 전환·카운터·타이핑은 JS update(ms). -->
+<style>
+@font-face { font-family: P; font-weight: 600; src: url(../fonts/Pretendard-Bold.woff2) format('woff2'); }
+@font-face { font-family: P; font-weight: 800; src: url(../fonts/Pretendard-ExtraBold.woff2) format('woff2'); }
+@font-face { font-family: P; font-weight: 900; src: url(../fonts/Pretendard-Black.woff2) format('woff2'); }
+@font-face { font-family: PEN; src: url(../fonts/NanumPenScript-Regular.ttf); }
+:root { --ink: #1C2B33; --sub: #5B6B73; --bg: #F3F6FA; --blue: #0866FF; --hl: #FFE58A; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { background: var(--bg); font-family: P, sans-serif; color: var(--ink); letter-spacing: -0.03em; position: relative; }
+.blob { position: absolute; border-radius: 50%; filter: blur(10px); }
+.b1 { width: 900px; height: 900px; right: -360px; top: -240px; background: radial-gradient(circle, rgba(8,102,255,.16), transparent 68%); }
+.b2 { width: 800px; height: 800px; left: -340px; bottom: 120px; background: radial-gradient(circle, rgba(8,102,255,.10), transparent 68%); }
+.sc { position: absolute; inset: 0; opacity: 0; }
+.brand { position: absolute; left: 72px; top: 150px; font-weight: 800; font-size: 30px; color: var(--sub); }
+.brand i { font-style: normal; color: var(--blue); }
+/* 공통 타이포 */
+.hd { position: absolute; left: 72px; right: 72px; top: 250px; font-weight: 900; font-size: 84px; line-height: 1.16; word-break: keep-all; }
+.hd .n { display: inline-grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 54px; vertical-align: 8px; margin-right: 18px; }
+.sub { position: absolute; left: 72px; right: 72px; font-weight: 800; font-size: 46px; line-height: 1.4; color: var(--sub); word-break: keep-all; }
+em { font-style: normal; color: var(--blue); }
+.mk { position: relative; display: inline-block; }
+.mk::before { content: ''; position: absolute; left: -6px; right: -6px; bottom: 6px; height: 40%; background: var(--hl); z-index: -1; transform-origin: left; transform: scaleX(0); animation: swipe .45s ease-out var(--d) both; }
+.pen { position: absolute; font-family: PEN; font-size: 76px; transform: rotate(-4deg); }
+/* 채팅 */
+.me { position: absolute; right: 72px; max-width: 780px; background: var(--blue); color: #fff; font-weight: 800; font-size: 46px; line-height: 1.35; padding: 34px 44px; border-radius: 46px 46px 10px 46px; box-shadow: 0 18px 44px rgba(8,102,255,.28); }
+.vids { display: flex; gap: 14px; margin-bottom: 20px; }
+.vids span { width: 120px; height: 160px; border-radius: 20px; background: linear-gradient(160deg, #8EC5FF, #3A7BEA); display: grid; place-items: center; font-size: 44px; color: #fff; }
+.vids span:nth-child(2) { background: linear-gradient(160deg, #FFD28A, #F08A3C); }
+.vids span:nth-child(3) { background: linear-gradient(160deg, #A6E3B8, #2FA36B); }
+.ai { position: absolute; left: 72px; right: 72px; display: flex; gap: 22px; }
+.ava { flex: none; width: 100px; height: 100px; border-radius: 30px; background: #fff; display: grid; place-items: center; font-size: 54px; box-shadow: 0 10px 26px rgba(28,43,51,.12); }
+.card { flex: 1; background: #fff; border-radius: 44px; padding: 44px 48px; box-shadow: 0 22px 60px rgba(28,43,51,.13); }
+.card .t { font-weight: 900; font-size: 48px; margin-bottom: 10px; }
+.li { display: flex; gap: 22px; align-items: flex-start; margin-top: 26px; font-weight: 800; font-size: 44px; line-height: 1.3; }
+.li b { flex: none; width: 56px; height: 56px; border-radius: 50%; background: #E8F0FF; color: var(--blue); font-size: 32px; display: grid; place-items: center; margin-top: 2px; }
+.li small { display: block; font-weight: 600; font-size: 34px; color: var(--sub); margin-top: 4px; }
+.dots { position: absolute; left: 194px; display: flex; gap: 14px; background: #fff; padding: 30px 38px; border-radius: 40px; box-shadow: 0 12px 30px rgba(28,43,51,.10); opacity: 0; }
+.dots i { width: 20px; height: 20px; border-radius: 50%; background: #9AA6AC; }
+/* 공유 장면 */
+.reel { position: absolute; left: 190px; top: 560px; width: 700px; height: 760px; border-radius: 48px; overflow: hidden; background: linear-gradient(170deg, #2B3A55 0%, #0F1726 100%); box-shadow: 0 30px 80px rgba(15,23,38,.35); }
+.reel .tag { position: absolute; left: 40px; top: 40px; background: rgba(255,255,255,.16); color: #fff; font-weight: 800; font-size: 32px; padding: 12px 24px; border-radius: 999px; }
+.reel .cap { position: absolute; left: 40px; bottom: 60px; right: 140px; color: #fff; font-weight: 900; font-size: 52px; line-height: 1.25; }
+.reel .play { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); font-size: 120px; color: rgba(255,255,255,.85); }
+.reel .acts { position: absolute; right: 34px; bottom: 60px; display: grid; gap: 34px; justify-items: center; color: #fff; font-size: 56px; }
+.share { position: relative; }
+.ripple { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 8px solid #fff; opacity: 0; animation: ripple .6s ease-out var(--d) both; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: #fff; border-radius: 60px 60px 0 0; box-shadow: 0 -20px 60px rgba(0,0,0,.18); padding: 40px 72px; }
+.sheet .grab { width: 120px; height: 12px; border-radius: 6px; background: #D5DCE1; margin: 0 auto 36px; }
+.sheet .st { font-weight: 900; font-size: 44px; margin-bottom: 40px; }
+.who { display: flex; gap: 40px; }
+.who div { text-align: center; font-weight: 800; font-size: 34px; color: var(--sub); position: relative; }
+.who span { display: grid; place-items: center; width: 170px; height: 170px; border-radius: 50%; background: #EEF2F5; font-size: 76px; margin-bottom: 16px; }
+.who .muse span { background: linear-gradient(135deg, #E8F0FF, #CFE0FF); }
+.check { position: absolute; right: 0; top: 116px; width: 64px; height: 64px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 38px; display: grid; place-items: center; border: 6px solid #fff; }
+.send { margin-top: 56px; height: 120px; border-radius: 30px; background: var(--blue); color: #fff; font-weight: 900; font-size: 46px; display: grid; place-items: center; }
+/* 직원 카드 */
+.staff { position: absolute; left: 72px; right: 72px; top: 640px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.sf { background: #fff; border-radius: 44px; padding: 44px 40px; box-shadow: 0 18px 50px rgba(28,43,51,.10); }
+.sf i { display: block; font-style: normal; font-size: 92px; }
+.sf b { display: block; font-weight: 900; font-size: 50px; margin-top: 20px; }
+.sf small { display: block; font-weight: 600; font-size: 34px; color: var(--sub); margin-top: 10px; line-height: 1.35; }
+.badge { position: absolute; left: 72px; right: 72px; top: 1430px; background: var(--ink); color: #fff; font-weight: 800; font-size: 38px; padding: 30px 40px; border-radius: 30px; text-align: center; }
+/* 앱 */
+.noti { position: absolute; left: 72px; right: 72px; top: 560px; display: flex; gap: 26px; align-items: center; background: rgba(255,255,255,.96); border-radius: 40px; padding: 34px 40px; box-shadow: 0 20px 60px rgba(28,43,51,.16); }
+.noti i { font-style: normal; font-size: 70px; }
+.noti b { display: block; font-weight: 900; font-size: 44px; } .noti small { display: block; font-weight: 600; font-size: 34px; color: var(--sub); margin-top: 6px; }
+.app { position: absolute; left: 72px; right: 72px; top: 800px; background: #fff; border-radius: 52px; padding: 40px; box-shadow: 0 24px 70px rgba(28,43,51,.13); }
+.app .ah { font-weight: 900; font-size: 42px; margin: 0 0 8px 6px; }
+.tab { display: flex; gap: 22px; align-items: center; margin-top: 20px; padding: 32px 34px; border-radius: 30px; background: #F3F6FA; font-weight: 800; font-size: 44px; }
+.tab.on { animation: tabon .35s ease var(--d) both; }
+.chips { position: absolute; left: 72px; right: 72px; top: 1130px; display: flex; gap: 20px; }
+.chips span { background: #fff; border-radius: 999px; padding: 22px 32px; font-weight: 800; font-size: 38px; box-shadow: 0 12px 30px rgba(28,43,51,.10); }
+/* CTA */
+.tok { position: absolute; left: 72px; right: 72px; top: 560px; border-radius: 52px; padding: 60px; color: #fff; background: linear-gradient(135deg, #0866FF, #0047B3); box-shadow: 0 30px 70px rgba(8,102,255,.38); }
+.tok .k { font-weight: 800; font-size: 40px; opacity: .9; } .tok .v { font-weight: 900; font-size: 170px; line-height: 1.1; margin-top: 10px; } .tok .d { font-weight: 800; font-size: 36px; opacity: .9; }
+.cmt { position: absolute; left: 72px; right: 72px; top: 1040px; background: #fff; border-radius: 48px; padding: 50px 54px; box-shadow: 0 18px 50px rgba(28,43,51,.12); }
+.cmt .q { font-weight: 900; font-size: 64px; } .cmt .q em { background: #E8F0FF; padding: 0 16px; border-radius: 16px; }
+.cmt .a { font-weight: 800; font-size: 40px; color: var(--sub); margin-top: 16px; line-height: 1.4; }
+/* keyframes */
+.up { animation: up .5s cubic-bezier(.2,.8,.2,1) var(--d) both; }
+.pop { animation: pop .5s cubic-bezier(.2,.9,.3,1.3) var(--d) both; }
+.sr { animation: sr .5s cubic-bezier(.2,.8,.2,1) var(--d) both; }
+.sheetup { animation: sheet .5s cubic-bezier(.2,.8,.2,1) var(--d) both; }
+.drop { animation: drop .55s cubic-bezier(.2,.9,.3,1.2) var(--d) both; }
+.press { animation: press .3s ease var(--d) both; }
+.pulse { animation: pulse 1.2s ease-in-out var(--d) infinite both; }
+@keyframes up { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes sr { from { opacity: 0; transform: translateX(160px); } to { opacity: 1; transform: none; } }
+@keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-160px); } to { opacity: 1; transform: none; } }
+@keyframes swipe { to { transform: scaleX(1); } }
+@keyframes ripple { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes press { 0% { transform: none; } 50% { transform: scale(.94); filter: brightness(.9); } 100% { transform: none; } }
+@keyframes tabon { to { background: var(--blue); color: #fff; } }
+@keyframes pulse { 0%,100% { transform: none; } 50% { transform: scale(1.04); } }
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<!-- S1 훅 0~3.2 -->
+<section class="sc" id="s1" data-in="0" data-out="3.2">
+  <div class="brand">시우랑 어디가 · <i>12년차 마케터 워킹맘이 써봄</i></div>
+  <div class="hd" style="top:430px;font-size:104px;line-height:1.2">
+    <div>육아 계정</div><div>키우는 엄마들</div>
+    <div>이제 <span class="mk" style="--d:.3s"><em>이거</em></span> 쓰세요</div>
+  </div>
+  <div class="sub up" style="--d:.6s;top:930px">인스타 회사(메타)가 만든<br>AI 비서앱 <em>✨ 뮤즈</em></div>
+  <div class="chips"><span class="pop" style="--d:1.0s">📊 계정 분석</span><span class="pop" style="--d:1.2s">🎬 릴스 기획</span><span class="pop" style="--d:1.4s">💬 DM 정리</span></div>
+  <div class="pen pop" style="--d:1.7s;left:330px;top:1290px;white-space:nowrap">애 재우고 짬 날 때 기획 끝 ✨</div>
+</section>
+
+<!-- S2 영상 → 기획 3.2~7.4 -->
+<section class="sc" id="s2" data-in="3.2" data-out="7.4">
+  <div class="hd up" style="--d:3.3s"><span class="n">1</span>영상만 넣으면<br><em>기획 끝</em></div>
+  <div class="me sr" style="--d:3.7s;top:560px"><div class="vids"><span>▶</span><span>▶</span><span>▶</span></div>이걸로 릴스 기획해줘</div>
+  <div class="dots" id="dots2" style="top:930px"><i></i><i></i><i></i></div>
+  <div class="ai pop" style="--d:5.0s;top:930px"><div class="ava">✨</div><div class="card"><div class="t">릴스 기획안이에요</div>
+    <div class="li up" style="--d:5.35s"><b>1</b><div>첫 3초 훅 3안<small>골라서 바로 쓰게</small></div></div>
+    <div class="li up" style="--d:5.65s"><b>2</b><div>컷 순서·자막<small>영상마다 몇 초 쓸지까지</small></div></div>
+    <div class="li up" style="--d:5.95s"><b>3</b><div>캡션·해시태그<small>검색 키워드까지</small></div></div>
+  </div></div>
+</section>
+
+<!-- S3 공유 → 뮤즈 DM 7.4~11.6 -->
+<section class="sc" id="s3" data-in="7.4" data-out="11.6">
+  <div class="hd up" style="--d:7.5s"><span class="n">2</span>레퍼런스는<br><em>뮤즈에게 DM</em>으로</div>
+  <div class="reel pop" style="--d:7.8s"><div class="tag">작은 계정인데 5만 뷰</div><div class="play">▶</div>
+    <div class="cap">이 릴스<br>왜 터졌지?</div>
+    <div class="acts"><div>♡</div><div>💬</div><div class="share">✈️<i class="ripple" style="--d:8.4s"></i></div></div></div>
+  <div id="sw" style="position:absolute;inset:0"><div class="sheet sheetup" style="--d:8.75s"><div class="grab"></div><div class="st">보내기</div>
+    <div class="who"><div><span>👩</span>친구</div><div class="muse"><span>✨</span>뮤즈<i class="check pop" style="--d:9.3s">✓</i></div><div><span>👨</span>남편</div><div><span>👵</span>엄마</div></div>
+    <div class="send press" style="--d:9.7s">보내기</div></div></div>
+  <div class="me pop" style="--d:10.35s;top:1370px;font-size:50px">"이거 왜 잘 됐어?<br>내 버전으로 바꿔줘"</div>
+</section>
+
+<!-- S4 나만의 직원 11.6~15.0 -->
+<section class="sc" id="s4" data-in="11.6" data-out="15.0">
+  <div class="hd up" style="--d:11.7s"><span class="n">3</span>미니앱 =<br><em>나만의 직원</em> 만들기</div>
+  <div class="staff">
+    <div class="sf pop" style="--d:12.05s"><i>☀️</i><b>아침 보고 직원</b><small>9시마다 계정 분석<br>+ 오늘 할 일</small></div>
+    <div class="sf pop" style="--d:12.3s"><i>🔍</i><b>레퍼런스 직원</b><small>작은 계정인데<br>터진 릴스만</small></div>
+    <div class="sf pop" style="--d:12.55s"><i>💬</i><b>댓글 직원</b><small>내 말투로<br>답방 댓글 초안</small></div>
+    <div class="sf pop" style="--d:12.8s"><i>📥</i><b>DM 비서</b><small>문의·협업·개인<br>메시지 분류</small></div>
+  </div>
+  <div class="badge up" style="--d:13.4s">게시·DM은 <span style="color:#FFE58A">내가 OK</span> 해야 나가요</div>
+</section>
+
+<!-- S5 오늘의 보고 15.0~17.4 -->
+<section class="sc" id="s5" data-in="15.0" data-out="17.4">
+  <div class="hd up" style="--d:15.1s">아침에 열면<br><em>할 일이 정리</em>돼 있어요</div>
+  <div class="noti drop" style="--d:15.4s"><i>☀️</i><div><b>오늘의 보고 도착</b><small>오전 9:00 · 시우랑 인스타 성장노트</small></div></div>
+  <div class="app up" style="--d:15.7s"><div class="ah">✨ 인스타 성장노트</div>
+    <div class="tab on" style="--d:16.0s">☀️ 오늘의 보고</div>
+    <div class="tab on" style="--d:16.25s">🔍 레퍼런스·트렌드</div>
+    <div class="tab on" style="--d:16.5s">🎬 릴스 대본·자료</div>
+    <div class="tab on" style="--d:16.75s">💬 답방 댓글 · 📥 DM</div>
+  </div>
+</section>
+
+<!-- S6 CTA 17.4~21 -->
+<section class="sc" id="s6" data-in="17.4" data-out="99">
+  <div class="hd up" style="--d:17.5s">내 직원 만드는 키트<br><em>무료</em>로 드려요</div>
+  <div class="tok pop" style="--d:17.8s"><div class="k">🎁 초대 코드 입력하면</div><div class="v" id="cnt">+0억 토큰</div><div class="d">선착순 30명 · 가입 후 48시간 안에</div></div>
+  <div class="cmt pop pulse-wrap" style="--d:19.0s"><div class="q pulse" style="--d:19.5s"><em>팔로우</em> + 댓글 <em>뮤즈</em></div><div class="a">팔로우 확인 후 만들기 키트를<br>DM으로 보내드려요 💙</div></div>
+</section>
+
+<script>
+const sc = [...document.querySelectorAll('.sc')];
+const F = 0.3; // 장면 전환 페이드(초)
+function update(t) {
+  for (const s of sc) {
+    const a = +s.dataset.in, b = +s.dataset.out;
+    let o = 0;
+    if (t >= a && t < b) o = Math.min(1, a === 0 ? 1 : (t - a) / F, (b - t) / F);
+    s.style.opacity = Math.max(0, o);
+    s.style.transform = t >= b - F && t < b ? `translateY(${-40 * (1 - (b - t) / F)}px)` : 'none';
+  }
+  const sw = document.getElementById('sw'); const q = Math.min(1, Math.max(0, (t - 10.0) / 0.4));
+  sw.style.transform = `translateY(${q * q * 800}px)`;
+  const d = document.getElementById('dots2');
+  d.style.opacity = t > 4.25 && t < 5.0 ? 1 : 0;
+  [...d.children].forEach((x, i) => x.style.opacity = 0.35 + 0.65 * Math.max(0, Math.sin((t * 6 - i * 0.9))));
+  const p = Math.min(1, Math.max(0, (t - 18.0) / 0.9));
+  document.getElementById('cnt').textContent = `+${Math.round(10 * (1 - Math.pow(1 - p, 3)))}억 토큰`;
+}
+window.DURATION = 21;
+window.seek = ms => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; }); update(ms / 1000); };
+document.getAnimations().forEach(a => a.pause());
+update(0);
+</script></body></html>
