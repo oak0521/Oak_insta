@@ -1,0 +1,12 @@
+{
+ "grade": "none",
+ "_note": "뮤즈 캐러셀 v4 장을 9:16 배경 위에 올린 릴스판 (비팔로워 도달용, 캐러셀 도달 중앙값 약 100 vs 릴스 1,782). 장당 2.6~3.2초, 느린 푸시인",
+ "clips": [
+  {"src": "../../../ready/2026-12-13_muse/reel_src/01.png", "dur": 3.2, "zoom": 0.03},
+  {"src": "../../../ready/2026-12-13_muse/reel_src/03.png", "dur": 2.8, "zoom": 0.03},
+  {"src": "../../../ready/2026-12-13_muse/reel_src/04.png", "dur": 2.8, "zoom": 0.03},
+  {"src": "../../../ready/2026-12-13_muse/reel_src/05.png", "dur": 2.8, "zoom": 0.03},
+  {"src": "../../../ready/2026-12-13_muse/reel_src/06.png", "dur": 2.6, "zoom": 0.03},
+  {"src": "../../../ready/2026-12-13_muse/reel_src/09.png", "dur": 3.4, "zoom": 0.02}
+ ]
+}

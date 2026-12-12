@@ -32,6 +32,7 @@ CREAM = '0xFFF8EE'
 SNOW = os.path.join(HERE, 'fx', 'snow.mp4')  # fx_snow.py로 생성
 
 GRADES = {
+    'none': "null",  # 그래픽 카드용 (색 보정 없음)
     'xmas_clean': "eq=contrast=1.07:brightness=0.025:saturation=1.12:gamma=1.07,colorbalance=rs=-0.02:bs=0.03:rm=-0.02:bm=0.01:rh=0.02:bh=-0.01,vibrance=intensity=0.15,unsharp=5:5:0.4",  # 실내 조명 누런기 빼고 밝게 (2026-12-12 별마당)
     'autumn_pop': "eq=contrast=1.08:saturation=1.15:gamma=1.02,vibrance=intensity=0.25,colorbalance=rs=0.04:bs=-0.03:rm=0.03:bm=-0.03,unsharp=5:5:0.4",  # 2026-12-12 버스 썸네일 보정 기준 (단풍 팝)
     # 야간 조명 씬: 블랙 포인트 내리고 하이라이트 골드, 채도 약간 업 (벤치마크 '따뜻한 골드 하이콘트라스트')
