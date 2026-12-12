@@ -102,7 +102,7 @@ const chat = (c, top) => `<div class="chat" style="top:${top}px">
     ${c.list ? `<ol>${c.list.map(x => { const [a, b] = Array.isArray(x) ? x : [x]; return `<li>${rich(a)}${b ? `<small>${rich(b)}</small>` : ''}</li>`; }).join('')}</ol>` : ''}
   </div></div></div>`;
 const T = {
-  cover: s => `<div class="wrap"><span class="chip ${s.chipIg ? 'ig' : ''}">${esc(s.chip)}</span><h1>${rich(s.title)}</h1>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}</div>
+  cover: s => `<div class="wrap"><span class="chip ${s.chipIg ? 'ig' : ''}">${esc(s.chip)}</span><h1 style="${s.size ? `font-size:${s.size}px` : ''}">${rich(s.title)}</h1>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}</div>
     ${chat(s.chat, s.chatTop || 700)}${pen(s.pen)}`,
   chat: s => `<div class="wrap"><h2>${s.n ? `<span class="num">${esc(s.n)}</span>` : ''}${rich(s.title)}</h2>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}</div>
     ${chat(s.chat, s.chatTop || 440)}${pen(s.pen)}${s.tag ? `<div class="tag" style="left:${s.tag.x}px;top:${s.tag.y}px">${rich(s.tag.t)}</div>` : ''}`,
@@ -113,7 +113,7 @@ const T = {
     ${(s.calls || []).map((c, k) => `<div class="call" style="top:${c.y}px"><span class="cn">${k + 1}</span><p>${rich(c.t)}</p></div>`).join('')}`,
   flow: s => `<div class="wrap"><h2>${s.n ? `<span class="num">${esc(s.n)}</span>` : ''}${rich(s.title)}</h2>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}
     <div class="flow">${s.steps.map(([b, sm], k) => `${k ? '<div class="arrow">↓</div>' : ''}<div class="step ${k === s.steps.length - 1 ? 'on' : ''}"><span class="sn">${k + 1}</span><div><b>${rich(b)}</b><small>${rich(sm)}</small></div></div>`).join('')}</div></div>${pen(s.pen)}`,
-  grid: s => `<div class="wrap"><h1 style="font-size:84px;margin-top:0">${rich(s.title)}</h1>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}
+  grid: s => `<div class="wrap">${s.n ? `<h2><span class="num">${esc(s.n)}</span>${rich(s.title)}</h2>` : `<h1 style="font-size:84px;margin-top:0">${rich(s.title)}</h1>`}${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}
     <div class="grid">${s.cells.map(([i, b, sm]) => `<div class="gc"><i>${i}</i><b>${rich(b)}</b><small>${rich(sm)}</small></div>`).join('')}</div>${s.note ? `<div class="note">${rich(s.note)}</div>` : ''}</div>`,
   cta: s => `<div class="wrap"><h1 style="font-size:80px;margin-top:0">${rich(s.title)}</h1>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}
     <div class="tok"><div class="k">${rich(s.tok[0])}</div><div class="v">${rich(s.tok[1])}</div><div class="d">${rich(s.tok[2])}</div></div>
