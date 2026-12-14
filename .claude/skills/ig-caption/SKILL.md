@@ -2,7 +2,7 @@
 name: ig-caption
 description: >-
   Write the Instagram caption - the line that survives the "... more" cut, the
-  body, the single ask, the search terms and the three hashtags - and lint it
+  body, the single ask, the search terms and the five hashtags - and lint it
   before it goes out. Use when the user says "write the caption", "caption this",
   "what do I put in the description", has a reel or a carousel ready and needs
   the text, or asks about hashtags.
@@ -111,7 +111,7 @@ CAPTION READY
 job:        A - the reel carries the hook
 visible:    118 of 125 characters used before the cut
 ask:        one, comment CONTRACT
-hashtags:   3
+hashtags:   5
 search:     "client proposals" in line 3, "agency pricing" in line 5
 linter:     READY
 ```
