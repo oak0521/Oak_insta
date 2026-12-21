@@ -124,7 +124,11 @@ def main():
         snow_in, fc = [], f"[0:v]{','.join(vf)},setsar=1"
         for k, (bx, by, bw, bh) in enumerate(c.get('blur', [])):  # 낯선 사람 얼굴 영역 블러 (출력 화면 비율 x,y,w,h)
             fc += (f"[pb{k}];[pb{k}]split[pa{k}][pc{k}];[pc{k}]crop={int(W*bw)}:{int(H*bh)}:{int(W*bx)}:{int(H*by)},"
-                   f"boxblur={c.get('blur_r', 10)}:2[pd{k}];[pa{k}][pd{k}]overlay={int(W*bx)}:{int(H*by)}")
+                   f"boxblur={c.get('blur_r', 10)}:2"
+                   # blur_feather(px): 박스 위쪽 가장자리를 그라데이션으로 (2026-12-21 투하츠 문 컷, 하드 경계 방지)
+                   + (f",format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='min(255,255*Y/{c['blur_feather']})'"
+                      if c.get('blur_feather') else "")
+                   + f"[pd{k}];[pa{k}][pd{k}]overlay={int(W*bx)}:{int(H*by)}")
         if c.get('snow'):  # 실제 스노우타임 인공눈 오버레이 (screen 블렌드)
             snow_in = ['-stream_loop', '-1', '-ss', str(i * 0.7 % 6), '-i', SNOW]
             fc += f",format=gbrp[b];[2:v]scale={W}:{H},format=gbrp[s];[b][s]blend=all_mode=screen:all_opacity={c.get('snow_amt', 0.9)}"
