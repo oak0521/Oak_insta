@@ -93,18 +93,16 @@ html, body { width: 1080px; height: 1920px; background: transparent; overflow: h
   background: linear-gradient(180deg, rgba(0,0,0,.42) 0px, rgba(0,0,0,.30) 520px, rgba(0,0,0,0) 900px); }
 .l.botscrim { position: fixed; left: 0; top: 0; width: 1080px; height: 1920px; z-index: -1; animation: none;
   background: linear-gradient(180deg, rgba(0,0,0,0) 1050px, rgba(0,0,0,.35) 1300px, rgba(0,0,0,.35) 1450px, rgba(0,0,0,0) 1650px); }
-/* 흰 박스형 (2026-12-21 투하츠, 사용자 요청 "요즘 핫하고 가독성 좋은 스타일")
-   ref: @mangue_heart 63x(2026-12) 흰 반투명 둥근 박스 + 굵은 검정 글씨 / @eni_trip 21x 상단 1/3 고정
-   wbox: 정보 한 줄(줄마다 따로 박스) / wboxL: 훅 큰 줄 / b = 탠저린 강조 / 시간 태그는 기존 pill
-   bubble: 아이 리액션 말풍선(흰 박스+꼬리, pop) → 포인트 효과 1회로 셈 */
-.wbox  { font: 800 62px/1.22 P; color: #141414; background: rgba(255,255,255,.93); padding: 12px 28px; border-radius: 20px; box-shadow: 0 6px 20px rgba(0,0,0,.22); letter-spacing: -1px; }
-.wboxL { font: 900 86px/1.18 P; color: #141414; background: rgba(255,255,255,.95); padding: 14px 32px; border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,.25); letter-spacing: -2px; }
-.wbox b, .wboxL b { color: var(--main); font-weight: inherit; }
-.wbox, .wboxL { animation: fade .18s ease-out both; }
-.bubble { position: relative; font: 800 66px P; color: #141414; background: #fff; padding: 18px 36px; border-radius: 40px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-.bubble::after { content: ""; position: absolute; left: 50%; bottom: -26px; margin-left: -18px; border: 18px solid transparent; border-top: 28px solid #fff; border-bottom: 0; }
-.bubble b { color: var(--main); font-weight: inherit; }
-.bubble { animation: pop .35s ease-out both; }
+/* 에디토리얼형 (2026-12-21 투하츠 v3). 사용자: "둥근박스 절대 금지, 제일 AI스러운 자막" → 박스·말풍선·필 없이 글자만.
+   근거: 사용자 확정 info(12/08 레고, 흰 고딕+외곽) + 별마당 POV(12/12, 그림자만 승인) + @eni_trip 21x(상단 1/3 굵은 흰 고딕) + @hanadul_seek 89x(박스 없음, 그림자)
+   edk: 시간·장소 작은 머리말(Medium, 자간 넓게) / ed: 정보 문장 / edL: 훅 큰 줄 / b = 연노랑 #FFE27A 한 단어만
+   외곽선은 아주 얇고 반투명(검정 굵은 스트로크는 12/12 "촌스러움"), 가독성은 그림자 2겹 + topscrim */
+@font-face { font-family: P; font-weight: 700; src: url(../fonts/Pretendard-Bold.woff2); }
+.edk { font: 700 48px P; color: #fff; letter-spacing: 2px; -webkit-text-stroke: 3px rgba(0,0,0,.3); paint-order: stroke fill; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 2px 16px rgba(0,0,0,.6); margin-bottom: 12px; }
+.ed  { font: 800 74px/1.22 P; color: #fff; letter-spacing: -1.5px; -webkit-text-stroke: 3px rgba(0,0,0,.28); paint-order: stroke fill; text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 3px 22px rgba(0,0,0,.5); }
+.edL { font: 900 94px/1.16 P; color: #fff; letter-spacing: -3px; -webkit-text-stroke: 4px rgba(0,0,0,.28); paint-order: stroke fill; text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 4px 28px rgba(0,0,0,.5); }
+.ed b, .edL b { color: #FFE27A; font-weight: inherit; }
+.edk, .ed, .edL { animation: fade .2s ease-out both; }
 .still .l { animation: none !important; }  /* 같은 장소 연속 컷: 자막 고정 */
 </style>
 </head>
