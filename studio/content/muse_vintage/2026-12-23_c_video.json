@@ -1,0 +1,248 @@
+{
+ "grade": "none",
+ "pos": "top",
+ "clips": [
+  {
+   "src": "../../../inbox/muse_vintage/v_car_sleigh.mp4",
+   "dur": 3.0,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "크리스마스 AI 영상",
+     "s": "edk"
+    },
+    {
+     "t": "뮤즈로 **이렇게**",
+     "s": "edL"
+    },
+    {
+     "t": "만들었어요",
+     "s": "edL"
+    }
+   ],
+   "start": 2.0
+  },
+  {
+   "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
+   "dur": 1.2,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "제일 쉬운 방법은",
+     "s": "edk"
+    },
+    {
+     "t": "**곰인형** 바꾸기예요",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0.0
+  },
+  {
+   "src": "../../../inbox/muse_vintage/swap_sofa.jpg",
+   "dur": 1.6,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "제일 쉬운 방법은",
+     "s": "edk"
+    },
+    {
+     "t": "**곰인형** 바꾸기예요",
+     "s": "ed"
+    }
+   ],
+   "still": true,
+   "zoom": 0.04,
+   "focus": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
+   "dur": 2.4,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "STEP 1",
+     "s": "edk"
+    },
+    {
+     "t": "**곰인형 사진**을 저장해요",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0.1,
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
+   "dur": 2.6,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "STEP 2",
+     "s": "edk"
+    },
+    {
+     "t": "뮤즈에 곰인형이랑",
+     "s": "ed"
+    },
+    {
+     "t": "**아이 정면 사진**을 같이 올려요",
+     "s": "ed"
+    }
+   ],
+   "crop": [
+    0.17,
+    0.13,
+    0.68,
+    0.68
+   ],
+   "zoom": 0.04
+  },
+  {
+   "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
+   "dur": 3.2,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "STEP 3  이렇게 보내면 끝",
+     "s": "edk"
+    },
+    {
+     "t": "“곰인형을 이 아이로 바꿔줘.",
+     "s": "ed"
+    },
+    {
+     "t": "옷·포즈·배경은 **그대로**”",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0.05,
+   "focus": [
+    0.45,
+    0.7
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/swap_sofa.jpg",
+   "dur": 2.4,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "소파도 트리도 그대로,",
+     "s": "ed"
+    },
+    {
+     "t": "**아이만** 바뀌어요",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0.08,
+   "focus": [
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/v_car_sleigh.mp4",
+   "dur": 2.6,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "마음에 들면 **영상**으로도",
+     "s": "ed"
+    }
+   ],
+   "start": 8.6
+  },
+  {
+   "src": "../../../inbox/muse_vintage/img09.jpg",
+   "dur": 3.0,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "곰인형 사진이랑 문장은",
+     "s": "ed"
+    },
+    {
+     "t": "**아무 댓글** 남기면 DM",
+     "s": "edL"
+    }
+   ],
+   "zoom": 0.06,
+   "focus": [
+    0.45,
+    0.55
+   ]
+  }
+ ]
+}

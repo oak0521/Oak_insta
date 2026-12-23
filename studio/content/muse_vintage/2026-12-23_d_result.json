@@ -1,0 +1,133 @@
+{
+ "grade": "none",
+ "pos": "top",
+ "clips": [
+  {
+   "src": "../../../inbox/muse_vintage/v_car_sleigh.mp4",
+   "dur": 2.8,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "27개월 시우  뮤즈로 만든 사진",
+     "s": "edk"
+    },
+    {
+     "t": "인생 **2회차**의 크리스마스",
+     "s": "edL"
+    }
+   ],
+   "start": 8.4
+  },
+  {
+   "src": "../../../inbox/muse_vintage/img09.jpg",
+   "dur": 0.8,
+   "text": [
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    }
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/img08.jpg",
+   "dur": 0.8,
+   "text": [
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    }
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/img04.jpg",
+   "dur": 0.8,
+   "text": [
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    }
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/img05.jpg",
+   "dur": 0.8,
+   "text": [
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    }
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/img06.jpg",
+   "dur": 0.8,
+   "text": [
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    }
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/img03.jpg",
+   "dur": 0.8,
+   "text": [
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    }
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/img10.jpg",
+   "dur": 0.8,
+   "text": [
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    }
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/v_car_sleigh.mp4",
+   "dur": 2.6,
+   "text": [
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    }
+   ],
+   "start": 2.4
+  },
+  {
+   "src": "../../../inbox/muse_vintage/img07.jpg",
+   "dur": 2.8,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "만드는 법 궁금하면",
+     "s": "ed"
+    },
+    {
+     "t": "**아무 댓글** 남겨주세요",
+     "s": "edL"
+    }
+   ],
+   "zoom": 0.06
+  }
+ ]
+}
