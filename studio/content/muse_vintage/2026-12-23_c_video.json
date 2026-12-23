@@ -3,7 +3,7 @@
  "pos": "top",
  "clips": [
   {
-   "src": "../../../inbox/muse_vintage/v_car_sleigh.mp4",
+   "src": "../../../inbox/muse_vintage/v_sofa.mp4",
    "dur": 2.6,
    "text": [
     {
@@ -27,7 +27,7 @@
      "s": "edL"
     }
    ],
-   "start": 2.2
+   "start": 1.9
   },
   {
    "src": "../../../inbox/muse_vintage/compare.jpg",
