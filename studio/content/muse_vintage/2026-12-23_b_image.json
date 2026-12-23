@@ -3,89 +3,7 @@
  "pos": "top",
  "clips": [
   {
-   "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
-   "dur": 1.3,
-   "text": [
-    {
-     "t": "",
-     "s": "topscrim"
-    },
-    {
-     "t": "AI 생성 이미지",
-     "s": "aimark"
-    },
-    {
-     "t": "뮤즈로 만든 크리스마스 사진",
-     "s": "edk"
-    },
-    {
-     "t": "곰인형 자리에",
-     "s": "edL"
-    }
-   ],
-   "zoom": 0.0
-  },
-  {
    "src": "../../../inbox/muse_vintage/swap_sofa.jpg",
-   "dur": 2.2,
-   "text": [
-    {
-     "t": "",
-     "s": "topscrim"
-    },
-    {
-     "t": "AI 생성 이미지",
-     "s": "aimark"
-    },
-    {
-     "t": "뮤즈로 만든 크리스마스 사진",
-     "s": "edk"
-    },
-    {
-     "t": "곰인형 자리에",
-     "s": "edL"
-    },
-    {
-     "t": "**우리 아이**만 앉혔어요",
-     "s": "edL"
-    }
-   ],
-   "still": true,
-   "zoom": 0.04,
-   "focus": [
-    0.45,
-    0.5
-   ]
-  },
-  {
-   "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
-   "dur": 2.4,
-   "text": [
-    {
-     "t": "",
-     "s": "topscrim"
-    },
-    {
-     "t": "AI 생성 이미지",
-     "s": "aimark"
-    },
-    {
-     "t": "STEP 1",
-     "s": "edk"
-    },
-    {
-     "t": "**곰인형 사진**을 저장해요",
-     "s": "ed"
-    }
-   ],
-   "zoom": 0.1,
-   "focus": [
-    0.5,
-    0.55
-   ]
-  },
-  {
-   "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
    "dur": 2.6,
    "text": [
     {
@@ -97,15 +15,100 @@
      "s": "aimark"
     },
     {
-     "t": "STEP 2",
+     "t": "아기 크리스마스 AI 사진",
      "s": "edk"
     },
     {
-     "t": "뮤즈에 곰인형이랑",
+     "t": "프롬프트 **길게**",
+     "s": "edL"
+    },
+    {
+     "t": "안 써도 돼요",
+     "s": "edL"
+    }
+   ],
+   "zoom": 0.05,
+   "focus": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/compare.jpg",
+   "dur": 3.0,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "글로만 설명하면",
      "s": "ed"
     },
     {
-     "t": "**아이 정면 사진**을 같이 올려요",
+     "t": "트리도 벽난로도 **달라져요**",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0
+  },
+  {
+   "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
+   "dur": 2.8,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "그래서 장면은 그대로 두고",
+     "s": "edk"
+    },
+    {
+     "t": "**우리 아이 자리**만",
+     "s": "ed"
+    },
+    {
+     "t": "곰인형으로 맡아뒀어요",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0.05,
+   "focus": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
+   "dur": 2.8,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "방법 1",
+     "s": "edk"
+    },
+    {
+     "t": "뮤즈에 이 사진이랑",
+     "s": "ed"
+    },
+    {
+     "t": "**아이 정면 사진**을 올리고",
      "s": "ed"
     }
    ],
@@ -119,7 +122,7 @@
   },
   {
    "src": "../../../inbox/muse_vintage/bear_sofa.jpg",
-   "dur": 3.2,
+   "dur": 3.0,
    "text": [
     {
      "t": "",
@@ -130,7 +133,7 @@
      "s": "aimark"
     },
     {
-     "t": "STEP 3  이렇게 보내면 끝",
+     "t": "방법 2  이렇게 보내면 끝",
      "s": "edk"
     },
     {
@@ -142,11 +145,7 @@
      "s": "ed"
     }
    ],
-   "zoom": 0.05,
-   "focus": [
-    0.45,
-    0.7
-   ]
+   "zoom": 0.0
   },
   {
    "src": "../../../inbox/muse_vintage/swap_sofa.jpg",
@@ -161,23 +160,23 @@
      "s": "aimark"
     },
     {
-     "t": "소파도 트리도 그대로,",
+     "t": "장면은 그대로,",
      "s": "ed"
     },
     {
-     "t": "**아이만** 바뀌어요",
+     "t": "**우리 아이**로 바뀌었어요",
      "s": "ed"
     }
    ],
-   "zoom": 0.08,
+   "zoom": 0.05,
    "focus": [
     0.45,
-    0.55
+    0.5
    ]
   },
   {
    "src": "../../../inbox/muse_vintage/v_car_sleigh.mp4",
-   "dur": 2.6,
+   "dur": 2.4,
    "text": [
     {
      "t": "",
@@ -196,7 +195,7 @@
   },
   {
    "src": "../../../inbox/muse_vintage/img09.jpg",
-   "dur": 3.0,
+   "dur": 2.8,
    "text": [
     {
      "t": "",
@@ -207,7 +206,7 @@
      "s": "aimark"
     },
     {
-     "t": "곰인형 사진이랑 문장은",
+     "t": "장면 사진이랑 문장은",
      "s": "ed"
     },
     {
@@ -215,10 +214,10 @@
      "s": "edL"
     }
    ],
-   "zoom": 0.06,
+   "zoom": 0.05,
    "focus": [
     0.45,
-    0.55
+    0.5
    ]
   }
  ]
