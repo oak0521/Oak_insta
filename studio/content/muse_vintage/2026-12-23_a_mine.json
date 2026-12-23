@@ -1,0 +1,275 @@
+{
+ "grade": "none",
+ "pos": "top",
+ "clips": [
+  {
+   "src": "../../../inbox/muse_vintage/a3_window.jpg",
+   "dur": 2.6,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "크리스마스 AI 사진",
+     "s": "edk"
+    },
+    {
+     "t": "프롬프트 댓글",
+     "s": "edL"
+    },
+    {
+     "t": "**이제 그만**",
+     "s": "edL"
+    }
+   ],
+   "zoom": 0.05,
+   "focus": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "src": "../../../inbox/muse_vintage/swap_sofa.jpg",
+   "dur": 2.6,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "똑같이 따라 하면",
+     "s": "ed"
+    },
+    {
+     "t": "사진도 **다 똑같잖아요**",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0
+  },
+  {
+   "src": "../../../inbox/muse_vintage/swap_sofa.jpg",
+   "dur": 0.9,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "1  장난감",
+     "s": "edk"
+    },
+    {
+     "t": "“우리 아이 **장난감**을",
+     "s": "ed"
+    },
+    {
+     "t": "손에 들고 있게 해줘”",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0
+  },
+  {
+   "src": "../../../inbox/muse_vintage/a1_toy.jpg",
+   "dur": 2.1,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "1  장난감",
+     "s": "edk"
+    },
+    {
+     "t": "“우리 아이 **장난감**을",
+     "s": "ed"
+    },
+    {
+     "t": "손에 들고 있게 해줘”",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0,
+   "still": true
+  },
+  {
+   "src": "../../../inbox/muse_vintage/a1_toy.jpg",
+   "dur": 0.9,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "2  옷",
+     "s": "edk"
+    },
+    {
+     "t": "“옷만 **빨간 체크 잠옷**으로",
+     "s": "ed"
+    },
+    {
+     "t": "바꿔줘”",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0
+  },
+  {
+   "src": "../../../inbox/muse_vintage/a2_pajama.jpg",
+   "dur": 2.1,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "2  옷",
+     "s": "edk"
+    },
+    {
+     "t": "“옷만 **빨간 체크 잠옷**으로",
+     "s": "ed"
+    },
+    {
+     "t": "바꿔줘”",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0,
+   "still": true
+  },
+  {
+   "src": "../../../inbox/muse_vintage/a2_pajama.jpg",
+   "dur": 0.9,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "3  배경",
+     "s": "edk"
+    },
+    {
+     "t": "“배경만 **눈 오는 창가**로",
+     "s": "ed"
+    },
+    {
+     "t": "바꿔줘”",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0
+  },
+  {
+   "src": "../../../inbox/muse_vintage/a3_window.jpg",
+   "dur": 2.1,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "3  배경",
+     "s": "edk"
+    },
+    {
+     "t": "“배경만 **눈 오는 창가**로",
+     "s": "ed"
+    },
+    {
+     "t": "바꿔줘”",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0,
+   "still": true
+  },
+  {
+   "src": "../../../inbox/muse_vintage/compare_a.jpg",
+   "dur": 2.8,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "딱 세 마디로",
+     "s": "ed"
+    },
+    {
+     "t": "**우리 아이만의** 사진 완성",
+     "s": "ed"
+    }
+   ],
+   "zoom": 0
+  },
+  {
+   "src": "../../../inbox/muse_vintage/a3_window.jpg",
+   "dur": 2.8,
+   "text": [
+    {
+     "t": "",
+     "s": "topscrim"
+    },
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    },
+    {
+     "t": "저장해두고",
+     "s": "ed"
+    },
+    {
+     "t": "**하나씩** 바꿔보세요",
+     "s": "edL"
+    }
+   ],
+   "zoom": 0.05,
+   "focus": [
+    0.45,
+    0.5
+   ]
+  }
+ ]
+}
