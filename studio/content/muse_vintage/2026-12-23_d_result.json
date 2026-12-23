@@ -107,6 +107,17 @@
    "start": 2.4
   },
   {
+   "src": "../../../inbox/muse_vintage/v_window.mp4",
+   "dur": 2.6,
+   "start": 2.4,
+   "text": [
+    {
+     "t": "AI 생성 이미지",
+     "s": "aimark"
+    }
+   ]
+  },
+  {
    "src": "../../../inbox/muse_vintage/img07.jpg",
    "dur": 2.8,
    "text": [
