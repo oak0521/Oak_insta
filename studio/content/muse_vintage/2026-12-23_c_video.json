@@ -145,7 +145,7 @@
   },
   {
    "src": "../../../inbox/muse_vintage/swap_sofa.jpg",
-   "dur": 2.4,
+   "dur": 3.0,
    "text": [
     {
      "t": "",
@@ -169,25 +169,6 @@
     0.45,
     0.5
    ]
-  },
-  {
-   "src": "../../../inbox/muse_vintage/v_car_sleigh.mp4",
-   "dur": 2.4,
-   "text": [
-    {
-     "t": "",
-     "s": "topscrim"
-    },
-    {
-     "t": "AI 생성 이미지",
-     "s": "aimark"
-    },
-    {
-     "t": "마음에 들면 **영상**으로도",
-     "s": "ed"
-    }
-   ],
-   "start": 8.6
   },
   {
    "src": "../../../inbox/muse_vintage/img09.jpg",
