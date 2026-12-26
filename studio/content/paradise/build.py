@@ -32,8 +32,8 @@ def clips(hook):
         {'src': A + 'tree.mp4', 'start': 0.3, 'dur': 1.4, 'text': market, 'still': True},
         {'src': A + 'maglev.mp4', 'start': 0, 'dur': 1.4, 'text': trip},
         {'src': A + 'lantern.mp4', 'start': 0, 'dur': 1.2, 'text': trip, 'still': True},
-        # 물 위 걷는 컷 (2026-12-25 사용자 요청, 사진 0352: 오른쪽 행인 크롭, 아빠 얼굴 블러)
-        {'src': A + 'water_b.jpg', 'dur': 1.4, 'crop': [0.22, 0.2, 0.585, 0.78], 'zoom': 0.12, 'focus': [0.5, 0.6], 'text': trip, 'still': True},
+        # 물 위 걷는 컷 = 영상 0351의 9.9초~ (2026-12-26 사용자: 사진 말고 영상으로)
+        {'src': A + 'water.mp4', 'start': 0, 'dur': 1.6, 'text': trip, 'still': True},
         {'src': A + 'garden.mp4', 'start': 0, 'dur': 1.2, 'text': trip, 'still': True},
         {'src': A + 'queue.mp4', 'start': 0.4, 'dur': 1.7, 'text': T(('edL', '나올 때도'), ('edL', '**줄은 그대로**'))},
         {'src': O + 'IMG_0341.MOV', 'start': 0.6, 'dur': 2.2, 'text': T(('ed', '이번 주말 갈 사람한테'), ('edL', '**보내주세요**'))},
