@@ -16,8 +16,8 @@ HOOKS = {
 
 
 def clips(hook):
-    info = T(('edk', '세븐일레븐·무봉리순대국 있는 건물'), ('edL', 'IBC월드게이트'), ('ed', '20분 1,000원, 총 **8,000원**'),
-             ('ed', '호텔은 1시간 1만 원'), ('ed', '마켓까지 걸어서 5분'))
+    where = T(('edk', '세븐일레븐·무봉리순대국 있는 건물'), ('edL', 'IBC월드게이트'), ('ed', '마켓까지 걸어서 **5분**'))
+    fee = T(('edk', 'IBC월드게이트 주차비'), ('edL', '20분 1,000원'), ('ed', '우리는 총 **8,000원**'), ('ed', '호텔은 1시간 1만 원'))
     wait = T(('ed', '1시간 기다리다 포기하고'), ('ed', '**근처 건물**에 댔어요'))
     market = T(('ed', '줄 설 시간에'), ('ed', '**마켓** 구경하고'))
     trip = T(('ed', '무료 자기부상열차 타고'), ('ed', '**공항 전시**까지 봤어요'))
@@ -26,9 +26,10 @@ def clips(hook):
         {'src': A + 'queue.mp4', 'start': 0, 'dur': 2.1, 'text': HOOKS[hook]},
         {'src': O + 'IMG_0228.MOV', 'start': 0, 'dur': 0.9, 'text': wait},
         {'src': O + 'IMG_0227.MOV', 'start': 0, 'dur': 1.1, 'text': wait, 'still': True},
-        {'src': O + 'IMG_0240.MOV', 'start': 0, 'dur': 1.7, 'crop': [0.13, 0.0, 0.73, 0.73], 'text': info},
-        {'src': O + 'IMG_0242.MOV', 'start': 0.3, 'dur': 2.4, 'crop': [0.17, 0.03, 0.54, 0.54], 'text': info, 'still': True},
-        {'src': A + 'siwoo.mp4', 'start': 0, 'dur': 1.5, 'text': market},
+        # 천장 컷(0240) 삭제: "무슨 장면인지 의미없어보여" (2026-12-26) → 마켓 가게 앞 시우(0287) + 자막을 위치/요금으로 분리
+        {'src': A + 'shop.mp4', 'start': 0, 'dur': 1.9, 'text': where},
+        {'src': O + 'IMG_0242.MOV', 'start': 0.2, 'dur': 2.7, 'crop': [0.17, 0.03, 0.54, 0.54], 'text': fee},
+        {'src': A + 'face.mp4', 'start': 0, 'dur': 1.5, 'text': market},
         {'src': A + 'tree.mp4', 'start': 0.3, 'dur': 1.4, 'text': market, 'still': True},
         {'src': A + 'maglev.mp4', 'start': 0, 'dur': 1.4, 'text': trip},
         {'src': A + 'lantern.mp4', 'start': 0, 'dur': 1.2, 'text': trip, 'still': True},
