@@ -1,1 +1,13 @@
-{ "handle": "@shurang._.hae", "slides": [ { "type": "mcover", "image": "../../../inbox/2026-12-26_아기상어영화/j/IMG_0460.jpg", "eye": "두돌 아기 겨울 나들이 옷", "title": "밖은 영하,\n실내는 더워요\n**벗기기 쉽게** 입히는 법", "info": "카시트 탈 때 한 번 더 확인할 것까지" } ] }
+{
+ "handle": "@shurang._.hae",
+ "slides": [
+  {
+   "type": "mcover",
+   "image": "../../../inbox/2026-12-26_아기상어영화/j/IMG_0460.jpg",
+   "title": "밖은 영하,\n실내는 더워요",
+   "info": "카시트 탈 때 한 번 더 확인할 것까지",
+   "eyebrow": "두돌 아기 겨울 나들이 옷",
+   "title2": "벗기기 쉽게 입히는 법"
+  }
+ ]
+}
