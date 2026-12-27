@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* 에디토리얼 커버 1080x1920: 릴스 자막(edk+edL)과 같은 글자만 스타일. 박스·검정 외곽선 없음 (2026-12-21 피드백). 3:4 그리드 안전 영역 안 */
+@font-face{font-family:P;font-weight:800;src:url(../fonts/Pretendard-ExtraBold.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(../fonts/Pretendard-Bold.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P;background:#000}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fade{position:absolute;left:0;right:0;bottom:0;height:1100px;background:linear-gradient(to top,rgba(8,14,26,.78),rgba(8,14,26,.55) 45%,rgba(8,14,26,0))}
+#box{position:absolute;left:60px;right:60px;bottom:var(--bottom,370px);text-align:center;color:#fff;word-break:keep-all;text-shadow:0 2px 6px rgba(0,0,0,.45),0 6px 30px rgba(0,0,0,.4)}
+.k{font:700 48px/1 P;letter-spacing:-.5px;margin-bottom:28px}
+h1{margin:0;font:800 122px/1.16 P;letter-spacing:-5px} h1 b{font-weight:800;color:#FFE27A}
+</style></head><body><img id="bg"><div class="fade"></div><div id="box"></div>
+<script>window.render=c=>{document.getElementById('bg').src=c.bg;const b=document.getElementById('box');if(c.bottom)b.style.setProperty('--bottom',c.bottom+'px');
+ b.innerHTML=(c.label?`<div class="k">${c.label}</div>`:'')+`<h1>${c.title}</h1>`;
+ return new Promise(r=>{const i=document.getElementById('bg');i.complete?r():i.onload=r});};
+</script></body></html>
