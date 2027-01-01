@@ -42,7 +42,7 @@ window.seek=t=>{main.clearRect(0,0,W,H);c.clearRect(0,0,W,H);const end=T[T.lengt
   if(!intro&&!fin)dot(arc(s.at,ez((t-s.t0)/(s.dur*.45)),7,'#FFD23F',18),8,'#fff');
   dot(h,6,'#FF8A5C');
   if(wide<.3&&!intro&&!fin){c.globalAlpha=1-wide/.3;c.font='800 30px P';c.textAlign='center';c.fillStyle='#12352b';c.fillText('서울',X(126.985),Y(37.53));c.globalAlpha=1}
-  if((intro||fin)&&C.endName){c.font='800 34px P';c.textAlign='left';c.fillStyle='#fff';c.fillText(C.endName,X(T[T.length-1].at[0])+2,Y(T[T.length-1].at[1])+50)}
+  if((intro||fin)&&C.endName){c.font='800 34px P';c.textAlign='left';c.fillStyle='#fff';c.fillText(C.endName,X(T[T.length-1].at[0])+2,Y(T[T.length-1].at[1])+50);if(C.homeName)c.fillText(C.homeName,h[0]+30,h[1]+46)}
   c.restore();
   // 미니맵 가장자리는 상자처럼 보이지 않게 사방으로 흐린다
   if(wide>.001||k.s>C.metro.s*1.02){c.save();c.globalCompositeOperation='destination-in';const F=C.feather||60;
@@ -54,7 +54,9 @@ window.seek=t=>{main.clearRect(0,0,W,H);c.clearRect(0,0,W,H);const end=T[T.lengt
   if(intro||fin)sc(720,0,.6);
   o.drawImage(off,0,0);
   const txt=(v,x,y,f,col,al)=>{o.font=f;o.textAlign=al||'left';o.lineJoin='round';o.strokeStyle='rgba(0,0,0,.3)';o.lineWidth=3;o.shadowColor='rgba(0,0,0,.6)';o.shadowBlur=18;o.strokeText(v,x,y);o.fillStyle=col;o.fillText(v,x,y);o.shadowBlur=0};
-  const lines=(L,y)=>{for(const[l,z,col]of L){txt(l,W/2,y,`900 ${z}px P`,col||'#fff','center');y+=z*1.22}};
+  // **단어**만 노랑
+  const lines=(L,y)=>{for(const[i0,[l,z,col]]of L.entries()){const f=`900 ${z}px P`,P=l.split('**');if(P.length<2)txt(l,W/2,y,f,col||'#fff','center');
+    else{o.font=f;const w=P.map(q=>o.measureText(q).width);let x=W/2-w.reduce((a,b)=>a+b)/2;P.forEach((q,i)=>{if(q)txt(q,x,y,f,i%2?'#FFD23F':col||'#fff','left');x+=w[i]})}y+=Math.max(z,(L[i0+1]||[0,0])[1])*1.22}};
   if(intro)lines(C.introText,C.topY);else if(fin){o.globalAlpha=ez((t-end)/.3);lines(C.finText,C.topY);o.globalAlpha=1}
   else{const x=b[0]+b[2]+20,y=b[1];o.globalAlpha=Math.min(1,(t-s.t0)/.12);
     txt(s.sub,x,y+95,'800 46px P','#fff');
