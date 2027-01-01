@@ -1,0 +1,14 @@
+{
+ "whoosh":  {"id": "whoosh-fast-swipe-with-tick-0106", "v": 0.35, "use": "빠른 화면 전환"},
+ "swoosh":  {"id": "whoosh-soft-feather-pass-0118", "v": 0.4, "use": "부드러운 전환, 글자 등장"},
+ "pop":     {"id": "pop-comment-bubble-burst-0090", "v": 0.35, "use": "비눗방울, 귀여운 강조"},
+ "pop2":    {"id": "pop-message-send-bubble-0059", "v": 0.3, "use": "목록이 하나씩 뜰 때"},
+ "pin":     {"id": "pop-map-pin-bounce-0088", "v": 0.35, "use": "지도에 도착, 장소명"},
+ "shutter": {"id": "click-camera-shutter-0201", "v": 0.4, "use": "사진 컷"},
+ "plane":   {"id": "foley-jet-plane-flying-overhead-12466", "v": 0.35, "use": "비행기, 해외"},
+ "splash":  {"id": "foley-pond-water-quick-splash-2080", "v": 0.45, "use": "물놀이"},
+ "duck":    {"id": "nature-duck-quack-0776", "v": 0.5, "use": "오리"},
+ "ding":    {"id": "ding-soft-bell-like-app-startup-chime-12307", "v": 0.35, "use": "꿀팁, 마무리 저장 안내"},
+ "riser":   {"id": "whoosh-wet-fizz-buildup-riser-short-build-13274", "v": 0.35, "use": "결과 공개 직전"},
+ "thud":    {"id": "boom-helmet-bump-impact-soft-14903", "v": 0.35, "use": "숫자·가격이 쾅 뜰 때"}
+}

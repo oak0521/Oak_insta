@@ -76,6 +76,15 @@ def crop_expr(c):
     return [f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}"]
 
 
+def zoom_expr(z, frames):
+    """영상 줌인: {"to":1.15,"focus":[x,y],"at":시작초,"dur":걸리는 초}. 표정·숫자 강조용, 릴스당 2~3번까지"""
+    to, (fx, fy) = float(z.get('to', 1.15)), z.get('focus', [0.5, 0.4])
+    a, n = float(z.get('at', 0)) * FPS, max(1, float(z.get('dur', frames / FPS)) * FPS)
+    p = f"clip((on-{a})/{n},0,1)"
+    return (f"scale={W*2}:{H*2}:flags=lanczos,zoompan=z='1+{to-1}*{p}*{p}*(3-2*{p})':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}'"
+            f":d=1:s={W}x{H}:fps={FPS}")
+
+
 def main():
     spec_path = os.path.abspath(sys.argv[1])
     base = os.path.dirname(spec_path)
@@ -92,10 +101,15 @@ def main():
             for i, c in enumerate(spec['clips']) if c.get('text')]
     jf = os.path.join(tmp, 'jobs.json'); json.dump(jobs, open(jf, 'w'), ensure_ascii=False)
     subprocess.run(['node', os.path.join(HERE, 'textfx.js'), jf], check=True)
+    cf = []
     cum = 0.0  # 누적 시간 기준 프레임 계산 → 박자 싱크 시 오차 누적 방지
     for i, c in enumerate(spec['clips']):
         dur = float(c.get('dur', 1.0))
         frames = round((cum + dur) * FPS) - round(cum * FPS); cum += dur
+        cf.append(frames)
+        nx = spec['clips'][i + 1].get('trans') if i + 1 < len(spec['clips']) else None
+        if nx:  # 다음 컷과 겹칠 여유분. 전체 길이와 컷 시작점은 그대로
+            ex = round(float(nx.get('dur', .25)) * FPS); frames += ex; dur += ex / FPS
         seg = os.path.join(tmp, f'{i:02d}.mp4')
         txt = []  # 자막은 textfx 오버레이로 처리
         cover = [f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W}:{H}"]
@@ -116,6 +130,8 @@ def main():
                 run(['ffmpeg', '-y', *inp, '-vf', ','.join(base_vf + [f"vidstabdetect=shakiness=6:accuracy=12:result={trf}"]), '-f', 'null', '-'])
                 base_vf += [f"vidstabtransform=input={trf}:smoothing=18:zoom=4:optzoom=0", "unsharp=5:5:0.6"]
             vf = base_vf + cover + [f"fps={FPS}", f"trim=start={pre}:duration={src_dur}", f"setpts=(PTS-STARTPTS)/{sp}", f"fps={FPS}", GRADES[c['grade']] if c.get('grade') else grade]
+            if c.get('zoomin'):
+                vf.append(zoom_expr(c['zoomin'], frames))
         else:  # 사진: 커버 크롭 + 느린 푸시인 (벤치마크 'slow push-in')
             inp = ['-loop', '1', '-t', str(dur), '-i', os.path.join(base, c['src'])]
             zm = float(c.get('zoom', 0.05))          # 줌 끝 배율 증가량 (증빙 사진 줌인: 0.25 등)
@@ -146,10 +162,30 @@ def main():
              seg])
         segs.append(seg)
         print(f'  컷 {i + 1}/{len(spec["clips"])} 완료', flush=True)
-    lst = os.path.join(tmp, 'list.txt')
-    open(lst, 'w').write(''.join(f"file '{s}'\n" for s in segs))
-    run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
+    if any(c.get('trans') for c in spec['clips'][1:]):
+        g, acc, n = f'[0:v]settb=AVTB,fps={FPS}[x0];', 'x0', cf[0]
+        for i, c in enumerate(spec['clips'][1:], 1):
+            g += f'[{i}:v]settb=AVTB,fps={FPS}[y{i}];'
+            tr = c.get('trans')
+            g += (f"[{acc}][y{i}]xfade=transition={tr.get('type', 'smoothleft')}:duration={round(float(tr.get('dur', .25)) * FPS) / FPS}:offset={n / FPS}[x{i}];"
+                  if tr else f'[{acc}][y{i}]concat=n=2:v=1:a=0,settb=AVTB,fps={FPS}[x{i}];')
+            acc = f'x{i}'; n += cf[i]
+        joined = os.path.join(tmp, 'joined.mp4')
+        run(['ffmpeg', '-y', *sum([['-i', q] for q in segs], []), '-filter_complex', g.rstrip(';'), '-map', f'[{acc}]', '-r', str(FPS),
+             '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', joined])
+        vin = ['-i', joined]
+    else:
+        lst = os.path.join(tmp, 'list.txt')
+        open(lst, 'w').write(''.join(f"file '{s}'\n" for s in segs))
+        vin = ['-f', 'concat', '-safe', '0', '-i', lst]
+    run(['ffmpeg', '-y', *vin, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
          '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-shortest', '-movflags', '+faststart', out])
+    if spec.get('sfx') or any(c.get('sfx') for c in spec['clips']):  # 효과음: clip의 "sfx" 는 컷 시작 기준 초
+        import sfx
+        t, cues = 0, list(spec.get('sfx', []))
+        for c, f in zip(spec['clips'], cf):
+            cues += [{**q, 't': t / FPS + q.get('t', 0)} for q in c.get('sfx', [])]; t += f
+        q = out.replace('.mp4', '_효과음.mp4'); sfx.mix(out, cues, q); print(f'✔ {q}')
     print(f'✔ {out}')
     m = spec.get('music')
     if m and os.path.exists(m['track']):  # 박자 확인용 미리보기 (업로드는 무음본 + 인스타 앱에서 음악 추가)
