@@ -80,6 +80,8 @@ def main():
     spec_path = os.path.abspath(sys.argv[1])
     base = os.path.dirname(spec_path)
     spec = json.load(open(spec_path, encoding='utf-8'))
+    global FPS
+    FPS = int(spec.get('fps', FPS))  # 60프레임 원본은 "fps": 60 (2027-01-01 눈썰매, 사용자 "더 부드럽고 실감나서")
     grade = GRADES[spec.get('grade', 'warm_night')]
     out = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.path.splitext(spec_path)[0] + '.mp4')
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -134,7 +136,7 @@ def main():
             fc += f",format=gbrp[b];[2:v]scale={W}:{H},format=gbrp[s];[b][s]blend=all_mode=screen:all_opacity={c.get('snow_amt', 0.9)}"
         tx_in = []
         if c.get('text'):
-            tx_in = ['-framerate', str(FPS), '-i', os.path.join(tmp, f'tx{i:02d}', '%04d.png')]
+            tx_in = ['-framerate', '30', '-i', os.path.join(tmp, f'tx{i:02d}', '%04d.png')]
             ti = 3 if snow_in else 2
             fc += f",format=yuv420p[m];[{ti}:v]format=rgba[t];[m][t]overlay=0:0:eof_action=repeat"
         fc += ",format=yuv420p[v]"

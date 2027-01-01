@@ -10,8 +10,8 @@ import argparse, subprocess, numpy as np, cv2
 from deface.centerface import CenterFace
 W, H, FPS = 1080, 1920, 30
 a = argparse.ArgumentParser(); a.add_argument('src'); a.add_argument('out'); a.add_argument('--start', type=float, default=0); a.add_argument('--dur', type=float, required=True)
-a.add_argument('--keep', default='False'); a.add_argument('--box', action='append', default=[]); a.add_argument('--thr', type=float, default=0.18); a.add_argument('--hold', type=int, default=8); a.add_argument('--plates', action='store_true'); a.add_argument('--crop', default='0,0,1,1'); a.add_argument('--step', type=int, default=1, help='N프레임마다 검출(앞뒤 hold로 이어 가림)'); a.add_argument('--band', default='0,1', help='번호판 찾을 높이 범위'); a.add_argument('--phold', type=int, default=5); a.add_argument('--dbg', action='store_true')
-a = a.parse_args()
+a.add_argument('--keep', default='False'); a.add_argument('--box', action='append', default=[]); a.add_argument('--thr', type=float, default=0.18); a.add_argument('--hold', type=int, default=8); a.add_argument('--plates', action='store_true'); a.add_argument('--crop', default='0,0,1,1'); a.add_argument('--step', type=int, default=1, help='N프레임마다 검출(앞뒤 hold로 이어 가림)'); a.add_argument('--band', default='0,1', help='번호판 찾을 높이 범위'); a.add_argument('--phold', type=int, default=5); a.add_argument('--dbg', action='store_true'); a.add_argument('--fps', type=int, default=30)
+a = a.parse_args(); FPS = a.fps
 cx, cy, cw, ch = map(float, a.crop.split(','))
 raw = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-ss', str(a.start), '-t', str(a.dur), '-i', a.src, '-vf', f'crop=iw*{cw}:ih*{ch}:iw*{cx}:ih*{cy},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS}', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE, check=True).stdout
 F = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
