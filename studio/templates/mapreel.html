@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8">
+<!-- 연말결산 지도 릴스: 위 = 이동 지도, 아래 = 아이 영상. 지도 모양: korea-sigungu-geocoding(MIT), Natural Earth(퍼블릭 도메인) -->
+<style>
+@font-face{font-family:P;font-weight:900;src:url(../fonts/Pretendard-Black.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(../fonts/Pretendard-ExtraBold.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(../fonts/Pretendard-Bold.woff2)}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,MH=900,cx=document.getElementById('c').getContext('2d'),R=Math.PI/180;
+let M,C,T=[];
+const my=a=>Math.log(Math.tan(Math.PI/4+a*R/2))/R;               // 메르카토르 y(도)
+const km=(a,b)=>{const x=Math.sin((b[1]-a[1])*R/2)**2+Math.cos(a[1]*R)*Math.cos(b[1]*R)*Math.sin((b[0]-a[0])*R/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const ez=t=>t<0?0:t>1?1:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, lerp=(a,b,t)=>a+(b-a)*t;
+const mix=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),s:Math.exp(lerp(Math.log(a.s),Math.log(b.s),t))});
+const cam=(lon,lat,s)=>({x:lon,y:my(lat),s});
+function fit(p,q){const x0=Math.min(p[0],q[0]),x1=Math.max(p[0],q[0]),y0=my(Math.min(p[1],q[1])),y1=my(Math.max(p[1],q[1]));return{x:(x0+x1)/2,y:(y0+y1)/2,s:Math.min(760/(x1-x0),420/Math.max(.01,y1-y0))}}
+window.init=async(map,cfg)=>{M=map;C=cfg;let t=cfg.intro||0,sum=0;const base=cam(...cfg.base);
+  T=cfg.stops.map(s=>{const d=km(cfg.home,s.at)*2;const o={...s,t0:t,t1:t+s.dur,k0:sum,k1:sum+d,cam:s.far?fit(cfg.home,s.at):base};t+=s.dur;sum+=d;return o});
+  if(cfg.near){let z=cfg.max||2600;T.forEach(s=>{if(s.far){s.cam=fit(cfg.home,s.at);s.cam.y+=.35*(s.far>1?1:0);return}const dx=Math.abs(s.at[0]-cfg.home[0]),dy=Math.abs(my(s.at[1])-my(cfg.home[1]));z=Math.min(z,360/Math.max(dx,.01),210/Math.max(dy,.01));s.cam={x:cfg.home[0],y:my(cfg.home[1]),s:z}})}
+  await document.fonts.load('900 90px P');await document.fonts.load('800 60px P');await document.fonts.load('700 40px P');return{end:t,km:Math.round(sum)}};
+window.seek=t=>{const c=cx;c.clearRect(0,0,W,H);const end=T[T.length-1].t1,base=cam(...C.base),all=cam(...C.all);
+  let i=T.findIndex(s=>t<s.t1);const fin=i<0;if(fin)i=T.length-1;const s=T[i],intro=t<(C.intro||0);
+  let k=intro?(C.introAll?all:base):fin?mix(s.cam,all,ez((t-end)/.9)):mix(i?T[i-1].cam:C.introAll?all:base,s.cam,ez((t-s.t0)/.4));
+  const X=a=>W/2+(a-k.x)*k.s,Y=a=>C.cy-(my(a)-k.y)*k.s;
+  c.save();c.beginPath();c.rect(0,0,W,MH+130);c.clip();
+  const g=c.createLinearGradient(0,0,0,MH);g.addColorStop(0,'#061526');g.addColorStop(1,'#0b2746');c.fillStyle=g;c.fillRect(0,0,W,MH+130);
+  const poly=q=>{for(const r of q){for(let n=0;n<r.length;n++)n?c.lineTo(X(r[n][0]),Y(r[n][1])):c.moveTo(X(r[n][0]),Y(r[n][1]));c.closePath()}};
+  const geo=(F,f)=>{c.beginPath();for(const a of F.features){const G=a.geometry;if(!G)continue;for(const q of G.type==='Polygon'?[G.coordinates]:G.coordinates)poly(q)}c.fillStyle=f;c.fill()};
+  geo(M.near,'#1b2c33');geo(M.korea,'#1f4038');
+  c.beginPath();for(const r of M.mesh.coordinates)for(let n=0;n<r.length;n++)n?c.lineTo(X(r[n][0]),Y(r[n][1])):c.moveTo(X(r[n][0]),Y(r[n][1]));
+  c.strokeStyle='rgba(200,235,220,.13)';c.lineWidth=k.s>250?1.6:.5;c.stroke();
+  const h=[X(C.home[0]),Y(C.home[1])];
+  const arc=(p,f,w,col,gl)=>{const q=[X(p[0]),Y(p[1])],dx=q[0]-h[0],dy=q[1]-h[1],L=Math.hypot(dx,dy),b=.18*(dx<0?1:-1),m=[(h[0]+q[0])/2-dy*b*(dx<0?-1:1)*-1,(h[1]+q[1])/2-Math.abs(dx)*.18-L*.04];
+    c.beginPath();let e;for(let n=0;n<=40;n++){const u=f*n/40,v=1-u;e=[v*v*h[0]+2*v*u*m[0]+u*u*q[0],v*v*h[1]+2*v*u*m[1]+u*u*q[1]];n?c.lineTo(...e):c.moveTo(...e)}
+    c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.shadowColor=col;c.shadowBlur=gl;c.stroke();c.shadowBlur=0;return e};
+  const dot=(p,r,col)=>{c.beginPath();c.arc(p[0],p[1],r,0,7);c.fillStyle=col;c.shadowColor=col;c.shadowBlur=r*2.2;c.fill();c.shadowBlur=0};
+  const upto=intro?(C.introAll?T.length:0):fin?T.length:i;
+  for(let n=0;n<upto;n++){arc(T[n].at,1,4,fin||intro?'#FFD23F':'rgba(255,175,70,.75)',fin||intro?14:0);dot([X(T[n].at[0]),Y(T[n].at[1])],6,'#FFE9A8')}
+  const txt=(v,x,y,f,col,al)=>{c.font=f;c.textAlign=al||'left';c.lineJoin='round';c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=14;c.fillStyle=col;c.fillText(v,x,y);c.shadowBlur=0};
+  if(!intro&&!fin){const f=ez((t-s.t0)/(s.dur*.6)),e=arc(s.at,f,8,'#FFD23F',24);dot(e,13,'#fff')}
+  dot(h,9,'#FF8A5C');if(C.homeName&&!intro&&!fin&&!s.far)txt(C.homeName,h[0]+22,h[1]+12,'800 38px P','#FFD9C8');c.restore();
+  // 지도 → 영상 경계는 부드럽게
+  c.save();c.globalCompositeOperation='destination-in';const b=c.createLinearGradient(0,MH-40,0,MH+130);b.addColorStop(0,'#000');b.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=b;c.fillRect(0,0,W,H);c.restore();
+  const val=intro?(C.introAll?T[T.length-1].k1:0):fin?s.k1:lerp(s.k0,s.k1,ez((t-s.t0)/(s.dur*.8)));
+  if(intro){let y=C.introY||250;for(const[l,sz,col]of C.introText){txt(l,W/2,y,`900 ${sz}px P`,col||'#fff','center');y+=sz*1.2}}
+  else{
+    if(C.near){if(fin)txt(C.finHead,70,220,'900 84px P','#fff');else{txt(s.lab||C.nearLabel,72,150,'700 44px P','rgba(255,255,255,.9)');txt(s.dist||Math.round(s.k1-s.k0)/2+.5|0,70,260,'900 124px P','#FFD23F');const w=(c.font='900 124px P',c.measureText(String(s.dist||(Math.round(s.k1-s.k0)/2+.5|0))).width);if(!s.dist)txt('km',80+w,260,'900 70px P','#FFD23F')}}else{
+    txt(fin?C.finHead:s.m,70,230,`900 ${fin?64:108}px P`,'#fff');
+    txt(Math.round(val).toLocaleString()+'km',1010,230,'900 84px P','#FFD23F','right');txt('누적 이동',1010,140,'700 36px P','rgba(255,255,255,.8)','right')}
+    if(!fin){const a=Math.min(1,(t-s.t0)/.12);c.globalAlpha=a;txt(s.name,70,MH+10,'900 82px P','#fff');if(s.sub)txt(s.sub,72,MH+(C.near?82:72),`800 ${C.near?58:44}px P`,'#FFE9A8');c.globalAlpha=1}
+    else if(C.finText){let y=C.finY||MH+10;for(const[l,sz,col]of C.finText){txt(l,70,y,`900 ${sz}px P`,col||'#fff');y+=sz*1.25}}
+  }
+};
+</script>
