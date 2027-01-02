@@ -18,6 +18,15 @@ def mix(src, cues, out):
         sys.exit('효과음 파일 없음: ' + ', '.join(f"{n} ({lib.get(n, {}).get('id', '목록에 없음')})" for n in miss))
     total = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', src],
                                  capture_output=True, text=True).stdout)
+    # 겹침 방지: 앞 소리가 끝나기 전에 다음 소리가 시작하면 멈춘다 (2027-01-02 사용자: "두개가 겹치는 느낌이 이상해")
+    cues = sorted(cues, key=lambda c: c['t'])
+    def end(c):
+        q = os.path.join(HERE, 'sfx', 'wav', c['s'] + '.wav')
+        n = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', q], capture_output=True, text=True).stdout)
+        return c['t'] + min(n, c.get('dur') or n)
+    bad = [f"{a['s']} {a['t']:.2f}초 ↔ {b['s']} {b['t']:.2f}초" for a, b in zip(cues, cues[1:]) if end(a) > b['t']]
+    if bad:
+        sys.exit('효과음이 겹침: ' + ', '.join(bad))
     inp, fc = [], ''
     for i, c in enumerate(cues):
         inp += ['-i', os.path.join(HERE, 'sfx', 'wav', c['s'] + '.wav')]
